@@ -9,13 +9,13 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class InFileRepository<T extends Identifiable> extends InMemoryRepository<T> {
+public class InFileRepository<T extends Identifiable> extends InMemoryRepository<T> {
 
     private final JsonMapper mapper;
     private final File file;
     private final Class<T> type;
 
-    protected InFileRepository(JsonMapper mapper, String dataDir, String fileName, Class<T> type) {
+    public InFileRepository(JsonMapper mapper, String dataDir, String fileName, Class<T> type) {
         this.mapper = mapper;
         this.type = type;
         this.file = new File(dataDir, fileName);

@@ -7,11 +7,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
-public abstract class SqlRepository<T extends Identifiable> implements IRepository<T> {
+public class SqlRepository<T extends Identifiable> implements IRepository<T> {
 
     protected final JpaRepository<T, String> jpaRepository;
 
-    protected SqlRepository(JpaRepository<T, String> jpaRepository) {
+    public SqlRepository(JpaRepository<T, String> jpaRepository) {
         this.jpaRepository = jpaRepository;
     }
 

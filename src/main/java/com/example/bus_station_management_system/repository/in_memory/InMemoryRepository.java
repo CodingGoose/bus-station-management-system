@@ -6,7 +6,7 @@ import com.example.bus_station_management_system.repository.IRepository;
 import java.util.*;
 
 
-public abstract class InMemoryRepository<T extends Identifiable> implements IRepository<T> {
+public class InMemoryRepository<T extends Identifiable> implements IRepository<T> {
 
     // Protected so child classes can access it if custom queries are needed later
     protected final Map<String, T> storage = new LinkedHashMap<>();
