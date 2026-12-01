@@ -17,8 +17,8 @@
         <th>Actions</th>
     </tr>
     <tr th:each="item : ${routes}">
-        <td th:text="${stationLabels.getOrDefault(item.origin?.id, '-')}"></td>
-        <td th:text="${stationLabels.getOrDefault(item.destination?.id, '-')}"></td>
+        <td th:text="${stationLabels.getOrDefault(item.originId, '-')}"></td>
+        <td th:text="${stationLabels.getOrDefault(item.destinationId, '-')}"></td>
         <td th:replace="~{fragments/layout :: row-actions('/route', ${item.id})}"></td>
     </tr>
 </table>

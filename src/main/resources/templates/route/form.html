@@ -11,19 +11,19 @@
     <div th:replace="~{fragments/layout :: form-errors}"></div>
     <div>
         <label for="originId">Origin Station:</label>
-        <select id="originId" th:field="*{origin.id}" required>
+        <select id="originId" th:field="*{originId}" required>
             <option value="">-- Select an origin station --</option>
             <option th:each="entry : ${stationLabels}" th:value="${entry.key}" th:text="${entry.value}"></option>
         </select>
-        <span class="field-error" th:if="${#fields.hasErrors('origin.id')}" th:errors="*{origin.id}"></span>
+        <span class="field-error" th:if="${#fields.hasErrors('originId')}" th:errors="*{originId}"></span>
     </div>
     <div>
         <label for="destinationId">Destination Station:</label>
-        <select id="destinationId" th:field="*{destination.id}" required>
+        <select id="destinationId" th:field="*{destinationId}" required>
             <option value="">-- Select a destination station --</option>
             <option th:each="entry : ${stationLabels}" th:value="${entry.key}" th:text="${entry.value}"></option>
         </select>
-        <span class="field-error" th:if="${#fields.hasErrors('destination.id')}" th:errors="*{destination.id}"></span>
+        <span class="field-error" th:if="${#fields.hasErrors('destinationId')}" th:errors="*{destinationId}"></span>
     </div>
     <div>
         <label for="distance">Distance:</label>

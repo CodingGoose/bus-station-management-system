@@ -9,7 +9,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
 import java.util.ArrayList;
@@ -21,13 +21,21 @@ public class Route implements Identifiable {
     @Id
     @Column(length = 36)
     private String id;
-    @NotNull(message = "Selected origin station does not exist.")
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "origin_id", nullable = false)
+    @NotBlank(message = "Selected origin station does not exist.")
+    @Column(name = "origin_id", length = 36, nullable = false)
+    private String originId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "origin_id", insertable = false, updatable = false)
+    @JsonIgnore
     private BusStation origin;
-    @NotNull(message = "Selected destination station does not exist.")
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "destination_id", nullable = false)
+    @NotBlank(message = "Selected destination station does not exist.")
+    @Column(name = "destination_id", length = 36, nullable = false)
+    private String destinationId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "destination_id", insertable = false, updatable = false)
+    @JsonIgnore
     private BusStation destination;
     @Positive(message = "Distance must be greater than 0.")
     @Column(nullable = false)
@@ -38,10 +46,10 @@ public class Route implements Identifiable {
 
     public Route() {}
 
-    public Route(String id, BusStation origin, BusStation destination, double distance) {
+    public Route(String id, String originId, String destinationId, double distance) {
         this.id = id;
-        this.origin = origin;
-        this.destination = destination;
+        this.originId = originId;
+        this.destinationId = destinationId;
         this.distance = distance;
     }
 
@@ -49,11 +57,11 @@ public class Route implements Identifiable {
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 
-    public BusStation getOrigin() { return origin; }
-    public void setOrigin(BusStation origin) { this.origin = origin; }
+    public String getOriginId() { return originId; }
+    public void setOriginId(String originId) { this.originId = originId; }
 
-    public BusStation getDestination() { return destination; }
-    public void setDestination(BusStation destination) { this.destination = destination; }
+    public String getDestinationId() { return destinationId; }
+    public void setDestinationId(String destinationId) { this.destinationId = destinationId; }
 
     public double getDistance() { return distance; }
     public void setDistance(double distance) { this.distance = distance; }

@@ -12,11 +12,11 @@
 <table>
     <tr>
         <th>Origin</th>
-        <td th:text="${stationLabels.getOrDefault(route.origin?.id, '-')}"></td>
+        <td th:text="${stationLabels.getOrDefault(route.originId, '-')}"></td>
     </tr>
     <tr>
         <th>Destination</th>
-        <td th:text="${stationLabels.getOrDefault(route.destination?.id, '-')}"></td>
+        <td th:text="${stationLabels.getOrDefault(route.destinationId, '-')}"></td>
     </tr>
     <tr>
         <th>Distance</th>

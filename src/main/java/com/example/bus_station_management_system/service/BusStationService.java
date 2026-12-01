@@ -35,8 +35,7 @@ public class BusStationService extends BaseService<BusStation> {
     @Override
     protected void validateForDelete(String id) {
         boolean inUse = routeService.findAll().stream()
-                .anyMatch(route -> (route.getOrigin() != null && id.equals(route.getOrigin().getId()))
-                        || (route.getDestination() != null && id.equals(route.getDestination().getId())));
+                .anyMatch(route -> id.equals(route.getOriginId()) || id.equals(route.getDestinationId()));
         if (inUse) {
             throw new ValidationException("Cannot delete bus station because it is used by an existing route.");
         }
