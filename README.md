@@ -9,17 +9,14 @@ The app uses a simple Layered Architecture following the Controller-Service-Repo
 
 ## System Architecture and Implementation
 
-The application is built with a focus on generic programming and code reusability to establish a robust foundation for future business logic.
-
 ### Backend Infrastructure
 
 - **The `Identifiable` Interface:** When building our models, we decided to create an `Identifiable` interface. This ensures all entities are accessed consistently by their ID and allows us to use Java Generics across the application.
-- **Generic Base Classes:** Each Service and Controller inherits from a generic base class (`BaseService`, `BaseController`). This encapsulates common CRUD operations and drastically reduces boilerplate code.
+- **Generic Base Classes:** Each Service and Controller inherits from a generic base class (`BaseService`, `BaseController`). This encapsulates common CRUD operations and drastically reduces boilerplate code. 
 - **Single Responsibility Principle:** We explicitly maintain one Service and one Controller for each data type. This guarantees that each controller is concerned with traffic from exactly one domain. Each Service interacts only with the generic `IRepository<T>` interface for its model (e.g. `IRepository<Bus>`) to respect the dependency inversion principle.
-- **Repository Structure:** We have a generic `IRepository<T>` interface that the services interact with directly. For each type of repository (`InMemoryRepository` and `InFileRepository`) we built an abstract class that is inherited by each datatype repository (ex: `InMemoryBusRepository` extends `InMemoryRepository<Bus>`, `InFileBusRepository` extends `InFileRepository<Bus>`). See *Project 3 Changes* below for details.
+- **CRUD validations:** All CRUD validations are done in the Service layer. If for a certain validation information about other models is needed, their services are called up in the validating service.
+- **Repository Structure:** Services depend only on the generic `IRepository<T>` interface. It has three generic implementations: `InMemoryRepository<T>`, `InFileRepository<T>` and `SqlRepository<T>`. For each storage mode, one `@Configuration` class (`MemoryRepositoryConfig`, `FileRepositoryConfig`, `SqlRepositoryConfig`) creates one repository bean per entity, and the active Spring profile decides which of these classes runs.
 
-For ease of development and collaboration, we decided to build one Service and one Controller for each data type. 
-This adheres to the Single Responsibility Principle and ensure that each controller is concerned with traffic from exactly one domain.
 
 ### Frontend & MVC Routing
 * **Thymeleaf Integration:** The `@Controller` layer dynamically renders HTML templates. We developed a generic form-binding system where the `BaseController` automatically passes empty entity templates (e.g., `new Bus()`) to frontend views to ensure seamless object binding (`th:object`) and data submission.
@@ -27,47 +24,23 @@ This adheres to the Single Responsibility Principle and ensure that each control
 
 <p align="center">
   <img src="docs/images/dashboard.png" width="45%" alt="Bus Form Interface">
-  <img src="docs/images/SaveStation.png" width="50%" alt="Bus Form Interface">
-  <img src="docs/images/BusStationsView.png" width="45%" alt="Retro Dashboard Home">
+  <img src="docs/images/app-photo.png" width="50%" alt="Bus Form Interface">
+  <img src="docs/images/app-photo2.png" width="45%" alt="Retro Dashboard Home">
+  <img src="docs/images/app-photo3.png" width="45%" alt="Retro Dashboard Home">
 </p>
 
-## Assignment Context
-
-### Model Expansions
-We expanded three core UML models with additional attributes:
-* **Staff:** Added `salary` to manage payroll.
-* **Driver:** Added `decorations` to track cabin flair and keep each driver's personality in mind
-* **Bus:** Added a boolean `hasAC` and a custom Enum `FuelType` to better define the vehicle's hardware specifications.
-  **Design Justification:** We deliberately kept `decorations` as an attribute of the `Driver` rather than the `Bus`. In our domain model, items like family photos or dashboard figures are personal belongings that a driver brings to their shift. When the driver's shift ends and they change vehicles, their decorations leave with them. Therefore, this represents a property of the employee's personal workspace, not the hardware of the vehicle itself.
-
-### Data Type & Visibility Fixes
-* **Enum Refactoring:** Properties that were previously generic `Strings` (like `BusStatus` and `FuelType`) were refactored into explicit `Enums`. Furthermore, `FuelType` was made strictly `public` to guarantee proper visibility for Thymeleaf getters/setters.
-* **Data Type Corrections:** Updated `yearsOfExperience` in the `Driver` model from a `String` to an `int`.
-
-## Roadmap: Future Business Logic
-
-While our current focus was establishing a robust MVC baseline with generic operations, the following items are our top priorities for the upcoming phases of development:
-
-* **Advanced Domain Logic:** We will transition away from pure generic CRUD operations (`BaseService.create()` / `update()`) to implement dedicated domain logic and chain reactions (e.g., `scheduleTrip()`, `bookTicket()`, and `assignStaffToTrip()`).
-* **Double Booking & Validation:** We will implement strict validation to prevent double-booking. Future updates will verify the existence of referenced IDs and validate specific combinations (e.g., checking if a specific seat on a specific trip is truly available before saving a ticket).
-
-
-## Project 3 Changes: JSON Storage and Full CRUD
-
-This section describes what changed for Project 3.
 
 ### Running the Application
 The storage mode is selected with a **Spring profile** when the application starts:
 
 | Profile | Behaviour |
 |---|---|
-| `file` (default) | Data is loaded from the JSON files in `src/main/resources/data/`, and every change made in the UI is written back to them, so it survives a restart. |
+| `mysql` | Data is stored in a MySQL database. Start it first with `docker compose up -d`. Hibernate creates or updates the tables (`ddl-auto=update`), and on the first start, while all tables are empty, `MysqlDataSeeder` loads the JSON files. |
+| `file` | Data is loaded from the JSON files in `src/main/resources/data/`, and every change made in the UI is written back to them, so it survives a restart. |
 | `memory` | Data lives only in memory. Every start loads the same initial data from the JSON files; changes are lost on restart and the files are never modified. |
 
-The default is set in `application.properties` (`spring.profiles.active=file`). To start in the other mode:
+The default is set in `application.properties` (`spring.profiles.active=mysql`). To start in the other mode:
 - **Maven:** `./mvnw spring-boot:run "-Dspring-boot.run.profiles=memory"`
-
-Settings used only by the file mode are in `application-file.properties`: `app.data-dir` (the folder with the JSON files, relative to the project root) and `spring.devtools.restart.additional-exclude=data/**` (stops DevTools from restarting the app whenever a JSON file is saved).
 
 ### Repository Layer
 
@@ -84,33 +57,39 @@ classDiagram
         +delete(String)
     }
     class InMemoryRepository~T~ {
-        <<abstract>>
         #storage LinkedHashMap
     }
     class InFileRepository~T~ {
-        <<abstract>>
         -file File
         -load()
         -saveToFile()
     }
-    class InMemoryBusRepository {
+    class SqlRepository~T~ {
+        #jpaRepository JpaRepository
+    }
+    class MemoryRepositoryConfig {
         <<profile memory>>
     }
-    class InFileBusRepository {
+    class FileRepositoryConfig {
         <<profile file>>
+    }
+    class SqlRepositoryConfig {
+        <<profile mysql>>
     }
     IRepository <|.. InMemoryRepository
     InMemoryRepository <|-- InFileRepository
-    InMemoryRepository <|-- InMemoryBusRepository
-    InFileRepository <|-- InFileBusRepository
+    IRepository <|.. SqlRepository
+    MemoryRepositoryConfig ..> InMemoryRepository : creates 9 beans
+    FileRepositoryConfig ..> InFileRepository : creates 9 beans
+    SqlRepositoryConfig ..> SqlRepository : creates 9 beans
     BusService --> IRepository : uses IRepository~Bus~
 ```
 
 * **One generic interface:** `IRepository<T>` defines all CRUD operations. `save` was split into `create` and `update`, and `findById` returns an `Optional`. The per-entity interfaces (`BusRepository`, …) were removed, because they had no methods of their own: services now receive `IRepository<Bus>` directly, and Spring injects the right implementation by its generic type.
-* **`InMemoryRepository<T>`:** Implements all CRUD operations once for every entity. Data is kept in a `LinkedHashMap` (stable order), `create` generates a UUID when the ID is blank and rejects duplicate IDs, `update` rejects unknown IDs, and all methods are `synchronized` because one repository object is shared by all web requests.
-* **`InFileRepository<T>` extends `InMemoryRepository<T>`:** A file repository is the in-memory repository plus persistence. It reads its JSON file once at startup (checking that every ID is present and unique) and rewrites the file after every `create`, `update` and `delete`. Because the CRUD and ID logic is inherited, both storage modes behave identically.
-* **One class per entity and mode:** e.g. `InFileBusRepository` only passes its file name (`bus.json`) and model class to `InFileRepository`, and `InMemoryBusRepository` is empty. The `@Profile` annotation on each class decides which set of repositories exists at runtime.
-* **Naming:** the assignment calls the interface `AbstractRepository<T>`; our `IRepository<T>` plays that role, and our `InFile…Repository` classes are the per-entity classes that inherit from `InFileRepository<T>`.
+* **`InMemoryRepository<T>`:** A normal generic class (no longer abstract) that implements every CRUD operation once for all entities. Data is kept in a `LinkedHashMap` (stable order), and all methods are `synchronized` because one repository object is shared by all web requests.
+* **`InFileRepository<T>` extends `InMemoryRepository<T>`:** A file repository is the in-memory repository plus persistence. Its constructor receives the `JsonMapper`, the data folder, the file name and the entity class. It reads its JSON file once at startup (checking that every ID is present and unique) and rewrites the file after every `create`, `update` and `delete`.
+* **`SqlRepository<T>`:** An adapter that wraps a Spring Data `JpaRepository<T, String>` and translates our interface into JPA calls (`create`/`update` → `save`, `delete` → `deleteById`). Spring Data generates the JPA interfaces (`BusJpaRepository`, …) at runtime. They are declared package-private inside `SqlRepositoryConfig.java` because no other class uses them.
+* **Configuration classes instead of one class per entity:** The 18 per-entity classes (`InMemoryBusRepository`, `InFileBusRepository`, …) were almost empty, so they were replaced by three `@Configuration` classes. Each one has a `@Profile` and nine `@Bean` methods that return `IRepository<Entity>`, for example `return new InFileRepository<>(mapper, dataDir, "bus.json", Bus.class);`. Spring matches each bean to its service by the generic type. Adding a new entity now means adding one bean method per configuration class.
 
 ### Data Files and Initial Data
 * **JSON files:** `src/main/resources/data/` contains one file per entity (`bus.json`, `bus-station.json`, `route.json`, `bus-trip.json`, `driver.json`, `trip-manager.json`, `passenger.json`, `ticket.json`, `duty-assignment.json`). Each file is a JSON array with at least 10 valid records whose references all point to existing records.
