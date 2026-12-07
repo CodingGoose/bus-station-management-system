@@ -39,8 +39,11 @@ The storage mode is selected with a **Spring profile** when the application star
 | `file` | Data is loaded from the JSON files in `src/main/resources/data/`, and every change made in the UI is written back to them, so it survives a restart. |
 | `memory` | Data lives only in memory. Every start loads the same initial data from the JSON files; changes are lost on restart and the files are never modified. |
 
-The default is set in `application.properties` (`spring.profiles.active=mysql`). To start in the other mode:
-- **Maven:** `./mvnw spring-boot:run "-Dspring-boot.run.profiles=memory"`
+There is no default profile. If none is given, the application asks for one in the console when it starts:
+
+```
+Choose profile (1 = memory, 2 = file, 3 = mysql):
+```
 
 ### Repository Layer
 
