@@ -28,6 +28,11 @@ public class DriverController extends BaseController<Driver> {
     }
 
     @Override
+    protected void addListData(Model model) {
+        model.addAttribute("assignmentCounts", dutyAssignmentService.countByStaffId());
+    }
+
+    @Override
     protected void addDetailsData(String id, Model model) {
         model.addAttribute("assignments", dutyAssignmentService.findByStaffId(id));
         model.addAttribute("tripLabels", busTripService.labels());

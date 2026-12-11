@@ -79,6 +79,23 @@ public class TicketService extends BaseService<Ticket> {
                 .toList();
     }
 
+    // A ticket is active while its trip is not completed (Planned or Active)
+    public boolean isActive(Ticket ticket) {
+        String tripId = ticket.getTripId();
+        return tripId != null && busTripService.existsById(tripId)
+                && busTripService.findById(tripId).getStatus() != BusTrip.TripStatus.Completed;
+    }
+
+    public boolean hasActiveTickets(String passengerId) {
+        return findByPassengerId(passengerId).stream().anyMatch(this::isActive);
+    }
+
+    public java.util.Map<String, Long> countByPassengerId() {
+        return findAll().stream()
+                .filter(ticket -> ticket.getPassengerId() != null)
+                .collect(java.util.stream.Collectors.groupingBy(Ticket::getPassengerId, java.util.stream.Collectors.counting()));
+    }
+
     public java.util.List<Ticket> findByPassengerId(String passengerId) {
         return findAll().stream()
                 .filter(ticket -> passengerId.equals(ticket.getPassengerId()))

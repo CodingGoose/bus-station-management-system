@@ -24,11 +24,15 @@ public class PassengerService extends BaseService<Passenger> {
 
     @Override
     protected void validateForDelete(String id) {
-        boolean hasTickets = ticketService.findAll().stream()
-                .anyMatch(ticket -> id.equals(ticket.getPassengerId()));
-        if (hasTickets) {
-            throw new ValidationException("Cannot delete passenger because they have existing tickets.");
+        if (ticketService.hasActiveTickets(id)) {
+            throw new ValidationException("Cannot delete passenger because they have active tickets.");
         }
+    }
+
+    // Only tickets for completed trips are left here; remove them so no ticket points to a missing passenger
+    @Override
+    protected void beforeDelete(String id) {
+        ticketService.findByPassengerId(id).forEach(ticket -> ticketService.delete(ticket.getId()));
     }
 
     @Override

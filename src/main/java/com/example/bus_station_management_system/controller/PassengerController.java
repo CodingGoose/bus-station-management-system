@@ -28,6 +28,11 @@ public class PassengerController extends BaseController<Passenger> {
     }
 
     @Override
+    protected void addListData(Model model) {
+        model.addAttribute("ticketCounts", ticketService.countByPassengerId());
+    }
+
+    @Override
     protected void addDetailsData(String id, Model model) {
         model.addAttribute("tickets", ticketService.findByPassengerId(id));
         model.addAttribute("tripLabels", busTripService.labels());

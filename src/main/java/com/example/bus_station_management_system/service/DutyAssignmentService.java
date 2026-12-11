@@ -70,6 +70,12 @@ public class DutyAssignmentService extends BaseService<DutyAssignment> {
                 .toList();
     }
 
+    public java.util.Map<String, Long> countByStaffId() {
+        return findAll().stream()
+                .filter(assignment -> assignment.getStaffId() != null)
+                .collect(java.util.stream.Collectors.groupingBy(DutyAssignment::getStaffId, java.util.stream.Collectors.counting()));
+    }
+
     public java.util.Map<String, String> staffLabels() {
         java.util.Map<String, String> staffLabels = new java.util.LinkedHashMap<>();
         driverService.labels().forEach((id, name) -> staffLabels.put(id, name + " (Driver)"));

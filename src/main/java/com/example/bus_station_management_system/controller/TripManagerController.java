@@ -28,6 +28,11 @@ public class TripManagerController extends BaseController<TripManager> {
     }
 
     @Override
+    protected void addListData(Model model) {
+        model.addAttribute("assignmentCounts", dutyAssignmentService.countByStaffId());
+    }
+
+    @Override
     protected void addDetailsData(String id, Model model) {
         model.addAttribute("assignments", dutyAssignmentService.findByStaffId(id));
         model.addAttribute("tripLabels", busTripService.labels());

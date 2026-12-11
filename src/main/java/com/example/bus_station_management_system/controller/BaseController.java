@@ -33,10 +33,15 @@ public abstract class BaseController<T extends Identifiable> {
     protected void addDetailsData(String id, Model model) {
     }
 
+    // Extra data shown only on the list page (e.g. per-row counts)
+    protected void addListData(Model model) {
+    }
+
     @GetMapping
     public String getAll(Model model) {
         model.addAttribute(listName, service.findAll());
         addReferenceData(model);
+        addListData(model);
         return folderName + "/index";
     }
 

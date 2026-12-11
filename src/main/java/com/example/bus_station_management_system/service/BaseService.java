@@ -59,7 +59,12 @@ public abstract class BaseService<T extends Identifiable> {
             throw new NoSuchElementException("Entity with ID " + id + " not found.");
         }
         validateForDelete(id);
+        beforeDelete(id);
         repository.delete(id);
+    }
+
+    // Runs after validation passed, before the entity is removed (e.g. to clean up dependent records)
+    protected void beforeDelete(String id) {
     }
 
     protected void validateForCreate(T entity) {

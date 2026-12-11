@@ -13,10 +13,12 @@
 <table>
     <tr>
         <th>Name</th>
+        <th>Duty assignments</th>
         <th>Actions</th>
     </tr>
     <tr th:each="item : ${tripManagers}">
         <td th:text="${item.name}"></td>
+        <td th:text="${assignmentCounts.getOrDefault(item.id, 0L)}"></td>
         <td th:replace="~{fragments/layout :: row-actions('/trip-manager', ${item.id})}"></td>
     </tr>
 </table>
