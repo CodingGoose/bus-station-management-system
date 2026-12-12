@@ -82,5 +82,35 @@
     "tripId": "a26f256e-ff09-4c69-a333-e09fa5779392",
     "staffId": "15869ba8-b239-4771-a1c1-ddf533adc413",
     "role": "ReserveDriver"
+  },
+  {
+    "id": "70d12aaf-70fb-47c0-b519-427f9484ea0e",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "staffId": "fe224be1-3785-4fc2-829b-c9ff988c99f5",
+    "role": null
+  },
+  {
+    "id": "bd80bb86-ab8a-4015-8e49-1bb865c5b991",
+    "tripId": "7c411ff2-5e1b-4e60-b580-9f46f2f8c320",
+    "staffId": "7a9877d6-a956-4d76-953e-f0f20df6e7aa",
+    "role": null
+  },
+  {
+    "id": "0bf95156-7166-445e-9954-0b53808a4f8b",
+    "tripId": "8794e7f4-13ae-4d07-a1fd-280ad965a84f",
+    "staffId": "46a6f046-b4f6-42b3-a180-f52dadb4b43a",
+    "role": null
+  },
+  {
+    "id": "191a1a9e-ec89-46e9-98bd-32e21e159349",
+    "tripId": "a26f256e-ff09-4c69-a333-e09fa5779392",
+    "staffId": "48c84360-7ae2-4108-bc57-feb00336276b",
+    "role": null
+  },
+  {
+    "id": "71729afa-62f6-40ac-baae-81af8b06d05a",
+    "tripId": "e44bc767-3a83-4476-8f45-db99f13aba7f",
+    "staffId": "fe224be1-3785-4fc2-829b-c9ff988c99f5",
+    "role": null
   }
 ]

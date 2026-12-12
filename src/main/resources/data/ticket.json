@@ -103,5 +103,47 @@
     "passengerId": "158ba6ba-30d9-4351-b505-3a75c277b280",
     "seatNumber": "9",
     "price": 25
+  },
+  {
+    "id": "8c96f202-c289-4382-831d-80b9b5e670b3",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "passengerId": "3d6b3be2-4e16-4b43-a5b9-db169317ff47",
+    "seatNumber": "4",
+    "price": 110
+  },
+  {
+    "id": "2fc683c1-3fd2-479d-b305-36e060617964",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "passengerId": "7a894149-f816-4208-b37c-039d94fa7776",
+    "seatNumber": "5",
+    "price": 110
+  },
+  {
+    "id": "0859923b-c082-4a81-a53c-d62fcd482c40",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "passengerId": "5d971190-2502-4031-a9e1-fbc2cd438ac8",
+    "seatNumber": "6",
+    "price": 110
+  },
+  {
+    "id": "b1e6bf77-19ef-4d6f-a95c-1fadf9d819a6",
+    "tripId": "f827f931-85ff-45c8-b71b-e66f0899a88d",
+    "passengerId": "c941adb3-785c-4fe7-9284-6b65aa9d75b7",
+    "seatNumber": "10",
+    "price": 75
+  },
+  {
+    "id": "dd5506e0-1564-42cc-b34d-e010e87596c1",
+    "tripId": "f827f931-85ff-45c8-b71b-e66f0899a88d",
+    "passengerId": "c2e7f03d-c3ee-4b1e-ab59-a130dfd1057d",
+    "seatNumber": "11",
+    "price": 75
+  },
+  {
+    "id": "84d8b604-be21-42ff-ab26-ed212c4b6932",
+    "tripId": "ae862b0d-2713-4d9e-b1be-afd02860cc9d",
+    "passengerId": "c4a65953-b181-4d8f-80c6-80a41dda5222",
+    "seatNumber": "2",
+    "price": 110
   }
 ]
