@@ -89,6 +89,11 @@ public class DutyAssignmentService extends BaseService<DutyAssignment, DutyAssig
                 .collect(java.util.stream.Collectors.groupingBy(DutyAssignment::getStaffId, java.util.stream.Collectors.counting()));
     }
 
+    @Override
+    protected String label(DutyAssignment entity) {
+        return "";
+    }
+
     public java.util.Map<String, String> staffLabels() {
         java.util.Map<String, String> staffLabels = new java.util.LinkedHashMap<>();
         driverService.labels().forEach((id, name) -> staffLabels.put(id, name + " (Driver)"));
