@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: header('Choose storage')}">
+    <title>Choose storage</title>
+</head>
+<!-- data-launcher marks the picker; the "starting" page polls for its disappearance -->
+<body data-launcher th:attr="data-launcher-error=${errorMessage != null ? 'true' : null}">
+<link rel="stylesheet" th:href="@{/css/home.css}" />
+<link rel="stylesheet" th:href="@{/css/launcher.css}" />
+
+<div class="retro-dash">
+    <h1>SYS_BOOT // SELECT_STORAGE</h1>
+
+    <div th:if="${errorMessage}" class="error-banner" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/start}" method="post" class="retro-grid launcher-form">
+        <button th:each="entry : ${profiles}" type="submit" name="profile" th:value="${entry.key}"
+                class="retro-btn launcher-btn">
+            <span th:text="${entry.value[0]}">In memory</span>
+            <small th:text="${entry.value[1]}">Description</small>
+        </button>
+    </form>
+</div>
+</body>
+</html>

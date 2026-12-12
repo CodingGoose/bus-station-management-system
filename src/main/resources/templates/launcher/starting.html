@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: header('Starting…')}">
+    <title>Starting…</title>
+</head>
+<body data-launcher>
+<link rel="stylesheet" th:href="@{/css/home.css}" />
+<link rel="stylesheet" th:href="@{/css/launcher.css}" />
+
+<div class="retro-dash">
+    <h1>SYS_BOOT // LOADING<span class="launcher-cursor">_</span></h1>
+    <p class="launcher-status">
+        Starting<span th:if="${profileLabel}" th:text="| with ${profileLabel}|"></span>…
+        the dashboard opens by itself.
+    </p>
+</div>
+
+<script>
+    // While the picker is up, "/" serves a page marked with data-launcher.
+    // Once the real app answers "/", open the dashboard.
+    // If the picker came back with an error (start failed), show it.
+    async function checkStarted() {
+        try {
+            const response = await fetch('/', { cache: 'no-store' });
+            const html = await response.text();
+            if (!html.includes('data-launcher') || html.includes('data-launcher-error')) {
+                window.location.href = '/';
+                return;
+            }
+        } catch (e) {
+            // Nothing listening during the switch-over; try again
+        }
+        setTimeout(checkStarted, 700);
+    }
+    setTimeout(checkStarted, 700);
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* Profile picker shown before the app starts; builds on home.css */
+
+/* The buttons sit in a form; drop the global form-panel look (style.css) so they lay out like the dashboard grid */
+form.launcher-form {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+}
+
+.launcher-btn {
+    font-family: inherit;
+    cursor: pointer;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.launcher-btn small {
+    flex-basis: 100%;
+    font-size: 0.7em;
+    font-weight: normal;
+    text-transform: none;
+    color: #c8c8c8;
+    text-shadow: none;
+}
+
+.launcher-status {
+    color: #39ff14;
+    text-align: center;
+    font-size: 1.1em;
+    text-shadow: 0 0 4px #39ff14;
+}
+
+.launcher-cursor {
+    animation: launcher-blink 1s steps(1) infinite;
+}
+
+@keyframes launcher-blink {
+    50% { opacity: 0; }
+}

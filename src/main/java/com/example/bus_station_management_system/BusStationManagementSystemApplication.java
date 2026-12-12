@@ -1,11 +1,9 @@
 package com.example.bus_station_management_system;
 
+import com.example.bus_station_management_system.launcher.ProfileLauncher;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.Arrays;
 
 @SpringBootApplication
@@ -15,19 +13,41 @@ public class BusStationManagementSystemApplication {
 	public static final String PROFILE_FILE = "file";
 	public static final String PROFILE_MYSQL = "mysql";
 
+	// Remembers the chosen profile across devtools restarts, so the picker is shown only once
 	private static final String PROP_SELECTED_PROFILE = "app.selected.profile";
 
-	public static void main(String[] args) throws IOException {
+	public static void main(String[] args) {
 		String profile = resolveInitialProfile(args);
-		boolean isRestart = Thread.currentThread().getName().contains("restartedMain");
-
-		if (profile == null || profile.isBlank()) {
-			profile = promptProfile();
-			if (!isRestart) {
-				System.out.println("Starting with profile: " + profile);
-			}
+		if (profile != null && !profile.isBlank()) {
+			// Profile given up front (or already picked before a devtools restart): skip the picker
+			startApp(profile, args);
+			return;
 		}
 
+		// Show the picker page in the browser; if the chosen profile fails to start, show it again with the error
+		String errorMessage = null;
+		while (true) {
+			String chosen = ProfileLauncher.awaitChoice(args, errorMessage);
+			try {
+				startApp(chosen, args);
+				return;
+			} catch (RuntimeException e) {
+				if (isDevtoolsRestartSignal(e)) {
+					throw e;
+				}
+				System.clearProperty(PROP_SELECTED_PROFILE);
+				System.clearProperty("spring.profiles.active");
+				// When MySQL is down, Hibernate throws a dialect error and only logs the connection failure
+				String hint = PROFILE_MYSQL.equals(chosen)
+						? " Is the MySQL database running? Start it with 'docker compose up -d'."
+						: "";
+				errorMessage = "Could not start with profile '" + chosen + "'." + hint
+						+ " Details: " + rootCauseMessage(e);
+			}
+		}
+	}
+
+	private static void startApp(String profile, String[] args) {
 		String normalizedProfile = profile.trim();
 		System.setProperty(PROP_SELECTED_PROFILE, normalizedProfile);
 		System.setProperty("spring.profiles.active", normalizedProfile);
@@ -63,31 +83,17 @@ public class BusStationManagementSystemApplication {
 				.orElse(null);
 	}
 
-	private static String promptProfile() throws IOException {
-		BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-
-		while (true) {
-			System.out.print("Choose profile (1 = memory, 2 = file, 3 = mysql): ");
-			System.out.flush();
-
-			String line = reader.readLine();
-			if (line == null) {
-				throw new IllegalStateException("No input available on standard input to select a Spring profile.");
-			}
-
-			switch (line.trim()) {
-				case "1" -> {
-					return PROFILE_MEMORY;
-				}
-				case "2" -> {
-					return PROFILE_FILE;
-				}
-				case "3" -> {
-					return PROFILE_MYSQL;
-				}
-				default -> System.out.println("Invalid input. Enter 1, 2, or 3.");
-			}
-		}
+	// Devtools stops the first start with this exception and re-runs main in a new thread; it is not a failure
+	private static boolean isDevtoolsRestartSignal(Throwable e) {
+		return e.getClass().getSimpleName().equals("SilentExitException");
 	}
 
+	private static String rootCauseMessage(Throwable e) {
+		Throwable cause = e;
+		while (cause.getCause() != null && cause.getCause() != cause) {
+			cause = cause.getCause();
+		}
+		String message = cause.getMessage();
+		return message == null || message.isBlank() ? cause.getClass().getSimpleName() : message;
+	}
 }
