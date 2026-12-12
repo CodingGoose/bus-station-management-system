@@ -1,16 +1,24 @@
 package com.example.bus_station_management_system.service;
 
 import com.example.bus_station_management_system.exception.ValidationException;
+import com.example.bus_station_management_system.filter.BaseFilter;
 import com.example.bus_station_management_system.model.Identifiable;
 import com.example.bus_station_management_system.repository.IRepository;
 
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
-public abstract class BaseService<T extends Identifiable> {
+/**
+ * @param <T> the entity this service manages
+ * @param <F> the filter class of the entity's list page (filter fields + selected sort)
+ */
+public abstract class BaseService<T extends Identifiable, F extends BaseFilter> {
 
     protected final IRepository<T> repository;
 
@@ -44,6 +52,83 @@ public abstract class BaseService<T extends Identifiable> {
 
     public List<T> findAll() {
         return repository.findAll();
+    }
+
+    // ---------- Filtering and sorting (same code for all three storage modes) ----------
+
+    /** One attribute the list can be sorted by: its name on the page and how two entities compare. */
+    protected record SortField<E>(String label, Comparator<E> comparator) {
+    }
+
+    /**
+     * Entities that match every filter in {@code filter}, sorted as selected in it.
+     * Works on {@link #findAll()}, so it behaves the same whichever repository is active.
+     */
+    public List<T> search(F filter) {
+        if (filter == null) {
+            return findAll();
+        }
+        Predicate<T> matches = matcher(filter);
+        List<T> result = findAll().stream()
+                .filter(matches)
+                .toList();
+
+        SortField<T> sortField = filter.getSort() == null ? null : sortFields().get(filter.getSort());
+        if (sortField == null) {
+            return result; // no (or an unknown) sort selected: keep the stored order
+        }
+        Comparator<T> comparator = filter.isDescending()
+                ? sortField.comparator().reversed()
+                : sortField.comparator();
+        return result.stream().sorted(comparator).toList();
+    }
+
+    /**
+     * The test an entity must pass to be shown, built once per search from the filter values.
+     * Services override this; the default shows everything.
+     * Values that need other data (e.g. counts) are computed once here, not once per entity.
+     */
+    protected Predicate<T> matcher(F filter) {
+        return entity -> true;
+    }
+
+    /** Attributes the list can be sorted by, keyed by the value the form sends as {@code sort}. */
+    protected Map<String, SortField<T>> sortFields() {
+        return Map.of();
+    }
+
+    /** Sort key → label, for the "sort by" dropdown on the list page. */
+    public Map<String, String> sortOptions() {
+        Map<String, String> options = new LinkedHashMap<>();
+        sortFields().forEach((key, field) -> options.put(key, field.label()));
+        return options;
+    }
+
+    /** True if {@code value} contains {@code query} (ignoring case), or if no query was entered. */
+    protected static boolean containsText(String value, String query) {
+        if (isBlank(query)) {
+            return true;
+        }
+        return value != null && value.toLowerCase().contains(query.trim().toLowerCase());
+    }
+
+    /** True if nothing was selected in the dropdown, or if {@code value} is the selected option. */
+    protected static boolean matchesSelection(Object value, Object selected) {
+        if (selected == null || (selected instanceof String text && text.isBlank())) {
+            return true;
+        }
+        return selected.equals(value);
+    }
+
+    /** True if {@code value} lies between {@code min} and {@code max}; an empty (null) bound is not checked. */
+    protected static boolean inRange(double value, Number min, Number max) {
+        return (min == null || value >= min.doubleValue())
+                && (max == null || value <= max.doubleValue());
+    }
+
+    /** Compares by a text attribute, ignoring case; entities without a value come last. */
+    protected static <E> Comparator<E> byText(Function<E, String> attribute) {
+        return Comparator.comparing(attribute, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
     }
 
     public T findById(String id) {

@@ -11,7 +11,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "duty_assignment")
@@ -37,10 +36,9 @@ public class DutyAssignment implements Identifiable {
     @JoinColumn(name = "staff_id", insertable = false, updatable = false)
     @JsonIgnore
     private Staff staff;
-    @NotNull(message = "Role must be selected.")
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private RoleType role; // e.g., "Primary Driver/Reserve Driver"
+    @Column(nullable = true) // drivers have a role, trip managers have none (UML: "String? Role")
+    private RoleType role; // PrimaryDriver/ReserveDriver for drivers, null for trip managers
 
     public DutyAssignment(){}
     public DutyAssignment(String id, String tripId, String staffId, RoleType role) {

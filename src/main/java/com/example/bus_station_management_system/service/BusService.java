@@ -1,13 +1,19 @@
 package com.example.bus_station_management_system.service;
 
 import com.example.bus_station_management_system.exception.ValidationException;
+import com.example.bus_station_management_system.filter.BusFilter;
 import com.example.bus_station_management_system.model.Bus;
 import com.example.bus_station_management_system.repository.IRepository;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Predicate;
+
 @Service
-public class BusService extends BaseService<Bus> {
+public class BusService extends BaseService<Bus, BusFilter> {
 
     private final BusTripService busTripService;
 
@@ -50,5 +56,20 @@ public class BusService extends BaseService<Bus> {
     @Override
     protected String label(Bus bus) {
         return bus.getRegistrationNumber();
+    }
+
+    @Override
+    protected Predicate<Bus> matcher(BusFilter filter) {
+        return bus -> containsText(bus.getRegistrationNumber(), filter.getRegistration())
+                && matchesSelection(bus.getStatus(), filter.getStatus())
+                && inRange(bus.getCapacity(), filter.getMinCapacity(), filter.getMaxCapacity());
+    }
+
+    @Override
+    protected Map<String, SortField<Bus>> sortFields() {
+        Map<String, SortField<Bus>> fields = new LinkedHashMap<>();
+        fields.put("registrationNumber", new SortField<>("Registration number", byText(Bus::getRegistrationNumber)));
+        fields.put("capacity", new SortField<>("Capacity", Comparator.comparingInt(Bus::getCapacity)));
+        return fields;
     }
 }

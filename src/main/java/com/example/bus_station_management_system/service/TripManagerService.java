@@ -1,13 +1,19 @@
 package com.example.bus_station_management_system.service;
 
 import com.example.bus_station_management_system.exception.ValidationException;
+import com.example.bus_station_management_system.filter.TripManagerFilter;
 import com.example.bus_station_management_system.model.TripManager;
 import com.example.bus_station_management_system.repository.IRepository;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Predicate;
+
 @Service
-public class TripManagerService extends BaseService<TripManager> {
+public class TripManagerService extends BaseService<TripManager, TripManagerFilter> {
 
     private final DutyAssignmentService dutyAssignmentService;
 
@@ -45,5 +51,21 @@ public class TripManagerService extends BaseService<TripManager> {
     @Override
     protected String label(TripManager tripManager) {
         return tripManager.getName();
+    }
+
+    @Override
+    protected Predicate<TripManager> matcher(TripManagerFilter filter) {
+        Map<String, Long> assignmentCounts = dutyAssignmentService.countByStaffId(); // counted once for all managers
+        return manager -> containsText(manager.getName(), filter.getName())
+                && inRange(assignmentCounts.getOrDefault(manager.getId(), 0L),
+                        filter.getMinAssignments(), filter.getMaxAssignments());
+    }
+
+    @Override
+    protected Map<String, SortField<TripManager>> sortFields() {
+        Map<String, SortField<TripManager>> fields = new LinkedHashMap<>();
+        fields.put("name", new SortField<>("Name", byText(TripManager::getName)));
+        fields.put("salary", new SortField<>("Salary", Comparator.comparingInt(TripManager::getSalary)));
+        return fields;
     }
 }

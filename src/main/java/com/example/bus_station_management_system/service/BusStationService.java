@@ -1,13 +1,18 @@
 package com.example.bus_station_management_system.service;
 
 import com.example.bus_station_management_system.exception.ValidationException;
+import com.example.bus_station_management_system.filter.BusStationFilter;
 import com.example.bus_station_management_system.model.BusStation;
 import com.example.bus_station_management_system.repository.IRepository;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Predicate;
+
 @Service
-public class BusStationService extends BaseService<BusStation> {
+public class BusStationService extends BaseService<BusStation, BusStationFilter> {
 
     private final RouteService routeService;
 
@@ -44,5 +49,19 @@ public class BusStationService extends BaseService<BusStation> {
     @Override
     protected String label(BusStation station) {
         return station.getName();
+    }
+
+    @Override
+    protected Predicate<BusStation> matcher(BusStationFilter filter) {
+        return station -> containsText(station.getName(), filter.getName())
+                && containsText(station.getCity(), filter.getCity());
+    }
+
+    @Override
+    protected Map<String, SortField<BusStation>> sortFields() {
+        Map<String, SortField<BusStation>> fields = new LinkedHashMap<>();
+        fields.put("name", new SortField<>("Name", byText(BusStation::getName)));
+        fields.put("city", new SortField<>("City", byText(BusStation::getCity)));
+        return fields;
     }
 }

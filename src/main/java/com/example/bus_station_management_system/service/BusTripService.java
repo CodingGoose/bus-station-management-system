@@ -1,17 +1,23 @@
 package com.example.bus_station_management_system.service;
 
 import com.example.bus_station_management_system.exception.ValidationException;
+import com.example.bus_station_management_system.filter.BusTripFilter;
 import com.example.bus_station_management_system.model.Bus;
 import com.example.bus_station_management_system.model.BusTrip;
 import com.example.bus_station_management_system.repository.IRepository;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Predicate;
 
 @Service
-public class BusTripService extends BaseService<BusTrip> {
+public class BusTripService extends BaseService<BusTrip, BusTripFilter> {
 
     private static final DateTimeFormatter START_TIME_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
@@ -101,5 +107,44 @@ public class BusTripService extends BaseService<BusTrip> {
         return findAll().stream()
                 .filter(trip -> routeIds.contains(trip.getRouteId()))
                 .toList();
+    }
+
+    /** Route ID → number of trips on that route (routes without trips are missing). */
+    public Map<String, Long> countByRouteId() {
+        return findAll().stream()
+                .filter(trip -> trip.getRouteId() != null)
+                .collect(java.util.stream.Collectors.groupingBy(BusTrip::getRouteId, java.util.stream.Collectors.counting()));
+    }
+
+    @Override
+    protected Predicate<BusTrip> matcher(BusTripFilter filter) {
+        Map<String, Long> ticketCounts = ticketService.countByTripId(); // counted once for all trips
+        return trip -> matchesSelection(trip.getStatus(), filter.getStatus())
+                && startsBetween(trip, filter.getStartFrom(), filter.getStartTo())
+                && inRange(ticketCounts.getOrDefault(trip.getId(), 0L), filter.getMinTickets(), filter.getMaxTickets());
+    }
+
+    /** True if the trip starts on a day from {@code from} to {@code to} (both inclusive); an empty bound is not checked. */
+    private static boolean startsBetween(BusTrip trip, LocalDate from, LocalDate to) {
+        if (from == null && to == null) {
+            return true;
+        }
+        if (trip.getStartTime() == null) {
+            return false;
+        }
+        LocalDate day = trip.getStartTime().toLocalDate();
+        return (from == null || !day.isBefore(from))
+                && (to == null || !day.isAfter(to));
+    }
+
+    @Override
+    protected Map<String, SortField<BusTrip>> sortFields() {
+        Map<String, Long> ticketCounts = ticketService.countByTripId();
+        Map<String, SortField<BusTrip>> fields = new LinkedHashMap<>();
+        fields.put("tickets", new SortField<>("Number of tickets",
+                Comparator.comparingLong(trip -> ticketCounts.getOrDefault(trip.getId(), 0L))));
+        fields.put("startTime", new SortField<>("Start time",
+                Comparator.comparing(BusTrip::getStartTime, Comparator.nullsLast(Comparator.naturalOrder()))));
+        return fields;
     }
 }

@@ -1,14 +1,20 @@
 package com.example.bus_station_management_system.service;
 
 import com.example.bus_station_management_system.exception.ValidationException;
+import com.example.bus_station_management_system.filter.TicketFilter;
 import com.example.bus_station_management_system.model.Bus;
 import com.example.bus_station_management_system.model.BusTrip;
 import com.example.bus_station_management_system.model.Ticket;
 import com.example.bus_station_management_system.repository.IRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Predicate;
+
 @Service
-public class TicketService extends BaseService<Ticket> {
+public class TicketService extends BaseService<Ticket, TicketFilter> {
 
     private final BusTripService busTripService;
     private final PassengerService passengerService;
@@ -100,5 +106,41 @@ public class TicketService extends BaseService<Ticket> {
         return findAll().stream()
                 .filter(ticket -> passengerId.equals(ticket.getPassengerId()))
                 .toList();
+    }
+
+    /** Trip ID → number of tickets sold for that trip (trips without tickets are missing). */
+    public java.util.Map<String, Long> countByTripId() {
+        return findAll().stream()
+                .filter(ticket -> ticket.getTripId() != null)
+                .collect(java.util.stream.Collectors.groupingBy(Ticket::getTripId, java.util.stream.Collectors.counting()));
+    }
+
+    @Override
+    protected Predicate<Ticket> matcher(TicketFilter filter) {
+        return ticket -> matchesSelection(ticket.getTripId(), filter.getTripId())
+                && inRange(ticket.getPrice(), filter.getMinPrice(), filter.getMaxPrice());
+    }
+
+    @Override
+    protected Map<String, SortField<Ticket>> sortFields() {
+        Map<String, SortField<Ticket>> fields = new LinkedHashMap<>();
+        fields.put("price", new SortField<>("Price", Comparator.comparingDouble(Ticket::getPrice)));
+        fields.put("seatNumber", new SortField<>("Seat number", SEAT_ORDER));
+        return fields;
+    }
+
+    /**
+     * Seat numbers are text, but usually digits: compare them as numbers so "2" comes before "10".
+     * Seats that are not plain numbers (e.g. "A3") come after the numbered ones, in text order.
+     */
+    private static final Comparator<Ticket> SEAT_ORDER = Comparator
+            .comparing((Ticket ticket) -> seatAsNumber(ticket.getSeatNumber()), Comparator.nullsLast(Comparator.naturalOrder()))
+            .thenComparing(byText(Ticket::getSeatNumber));
+
+    private static Integer seatAsNumber(String seat) {
+        if (seat == null || !seat.trim().matches("\\d{1,9}")) {
+            return null;
+        }
+        return Integer.parseInt(seat.trim());
     }
 }

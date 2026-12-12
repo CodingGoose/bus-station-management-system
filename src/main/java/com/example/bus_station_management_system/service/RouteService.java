@@ -1,13 +1,19 @@
 package com.example.bus_station_management_system.service;
 
 import com.example.bus_station_management_system.exception.ValidationException;
+import com.example.bus_station_management_system.filter.RouteFilter;
 import com.example.bus_station_management_system.model.Route;
 import com.example.bus_station_management_system.repository.IRepository;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Predicate;
+
 @Service
-public class RouteService extends BaseService<Route> {
+public class RouteService extends BaseService<Route, RouteFilter> {
 
     private final BusStationService stationService;
     private final BusTripService busTripService;
@@ -57,5 +63,24 @@ public class RouteService extends BaseService<Route> {
                         || stationId.equals(route.getDestinationId()))
                 .map(Route::getId)
                 .collect(java.util.stream.Collectors.toSet());
+    }
+
+    @Override
+    protected Predicate<Route> matcher(RouteFilter filter) {
+        Map<String, Long> tripCounts = busTripService.countByRouteId(); // counted once for all routes
+        return route -> matchesSelection(route.getOriginId(), filter.getOriginId())
+                && matchesSelection(route.getDestinationId(), filter.getDestinationId())
+                && inRange(route.getDistance(), filter.getMinDistance(), filter.getMaxDistance())
+                && inRange(tripCounts.getOrDefault(route.getId(), 0L), filter.getMinTrips(), filter.getMaxTrips());
+    }
+
+    @Override
+    protected Map<String, SortField<Route>> sortFields() {
+        Map<String, Long> tripCounts = busTripService.countByRouteId();
+        Map<String, SortField<Route>> fields = new LinkedHashMap<>();
+        fields.put("trips", new SortField<>("Number of trips",
+                Comparator.comparingLong(route -> tripCounts.getOrDefault(route.getId(), 0L))));
+        fields.put("distance", new SortField<>("Distance", Comparator.comparingDouble(Route::getDistance)));
+        return fields;
     }
 }
