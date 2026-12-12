@@ -30,6 +30,14 @@ The app uses a simple Layered Architecture following the Controller-Service-Repo
 </p>
 
 
+### Prerequisites
+* **JDK 17 or newer.** Maven does not need to be installed: the Maven wrapper (`mvnw`, `mvnw.cmd`) is included and downloads the right version on first use.
+* **Docker** is needed only for the `mysql` profile. The `memory` and `file` profiles run without it.
+
+The app then runs at `http://localhost:8080`. The profile picker web page described below opens.
+MySQL loads the JSON data only into empty tables. When running MySql for the first time run `docker compose up -d`. 
+After an older run, if the JSON files were run, remove the database volume with `docker compose down -v`, then run `docker compose up -d` again.
+
 ### Running the Application
 The storage mode is selected with a **Spring profile** when the application starts:
 
@@ -39,11 +47,16 @@ The storage mode is selected with a **Spring profile** when the application star
 | `file` | Data is loaded from the JSON files in `src/main/resources/data/`, and every change made in the UI is written back to them, so it survives a restart. |
 | `memory` | Data lives only in memory. Every start loads the same initial data from the JSON files; changes are lost on restart and the files are never modified. |
 
-There is no default profile. If none is given, the application asks for one in the console when it starts:
+There is no default profile. If none is given, the application first opens a **profile picker page** at `http://localhost:8080` (the console prints this link). Clicking *In memory*, *JSON files* or *MySQL* starts the real application with that profile, and the browser switches to the dashboard by itself. If the start fails (for example MySQL is not running), the picker comes back and shows the error, so another profile can be chosen.
 
-```
-Choose profile (1 = memory, 2 = file, 3 = mysql):
-```
+How it works (`launcher` package):
+
+* `ProfileLauncher` is a small Spring Boot app with its own profile, `launcher`. It scans only the `launcher` package, so no repositories, services or database start. Its classes carry `@Profile("launcher")`, so the real app, which scans everything, skips them.
+* `LauncherController` serves the picker page (`templates/launcher/choose.html`). The click is passed back to `main` through `ProfileChoice`. `main` then closes the picker, which frees port 8080, and starts the real app with the chosen profile.
+* The "starting" page (`templates/launcher/starting.html`) keeps checking `/`. When the real app answers there, it opens the dashboard.
+* The chosen profile is remembered for devtools restarts, so code changes during development reload the app without showing the picker again.
+
+To skip the picker, give the profile up front: `--spring.profiles.active=memory`, the `SPRING_PROFILES_ACTIVE` environment variable, or the active profile in the IntelliJ run configuration.
 
 ### Repository Layer
 
@@ -115,6 +128,13 @@ classDiagram
 | `POST /bus/{id}/delete` | Delete |
 
 * **Reference data:** Controllers whose entities reference others (`RouteController`, `BusTripController`, `TicketController`, `DutyAssignmentController`) override the `addReferenceData` hook to add the label maps of the referenced entities.
+* **Feedback:** After a successful create, update or delete, the list page shows a green banner naming the object (e.g. "Bus CJ-12-ABC was created."). A refused action shows a red banner with the reason. A nav bar with all nine sections sits at the top of every list, form and details page.
+
+### Sorting and Filtering
+* **One form per list page:** Above each table there is one form with the entity's filters, a *Sort by* dropdown and the order (ascending/descending). It is sent with `GET`, so filters and sort travel together in the URL (e.g. `/bus?status=Active&minCapacity=40&sort=capacity&dir=desc`), the chosen values stay selected after *Apply*, and *Reset* goes back to the plain list. Every filter is optional; min/max pairs may be filled on one side only.
+* **Filter classes:** Each entity has a filter class in the `filter` package (`BusFilter`, `RouteFilter`, …) whose fields are the form fields. All of them extend `BaseFilter`, which holds the selected sort (`sort`, `dir`). `BaseController<T, F extends BaseFilter>` receives the filled-in filter in `getAll(...)`; Spring creates the right class (e.g. `BusFilter` for `BusController`) from the generic type. A value that cannot be read (e.g. letters in a number field) is ignored and named in a red banner instead of causing an error page.
+* **Generic search in `BaseService`:** `search(filter)` loads `findAll()`, keeps the entities that pass `matcher(filter)` and sorts them with the comparator chosen from `sortFields()`. Each service overrides only these two methods. Counts used by filters and columns (trips per route, tickets per trip or passenger, duty assignments per staff member) are computed once per search.
+* **Same in all storage modes:** Because `search` works on `findAll()` of the generic `IRepository<T>`, sorting and filtering behave identically with the `memory`, `file` and `mysql` profiles.
 
 
 ## Authors
