@@ -6,10 +6,24 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Bus Stations</h1>
 <div th:replace="~{fragments/layout :: action-bar('/bus-station')}"></div>
+<!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
+<form th:action="@{/bus-station}" method="get" th:object="${filter}" class="filter-panel">
+    <div class="filter-field">
+        <label for="name">Name</label>
+        <input type="text" id="name" th:field="*{name}" placeholder="any"/>
+    </div>
+    <div class="filter-field">
+        <label for="city">City</label>
+        <input type="text" id="city" th:field="*{city}" placeholder="any"/>
+    </div>
+    <th:block th:replace="~{fragments/layout :: sort-controls('/bus-station')}"></th:block>
+</form>
 <!-- Only the most important columns; everything else is on the details page -->
+<div class="table-scroll">
 <table>
     <tr>
         <th>Name</th>
@@ -21,6 +35,10 @@
         <td th:text="${item.city}"></td>
         <td th:replace="~{fragments/layout :: row-actions('/bus-station', ${item.id})}"></td>
     </tr>
+    <tr th:if="${#lists.isEmpty(busStations)}" class="empty-row">
+        <td colspan="3">No bus stations match the filters.</td>
+    </tr>
 </table>
+</div>
 </body>
 </html>

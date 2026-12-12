@@ -3,23 +3,69 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="EN">
 <head th:fragment="header(title)">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title}">Bus Management</title>
     <link rel="stylesheet" th:href="@{/css/style.css}" />
     <style> body { font-family: sans-serif; } table { border-collapse: collapse; } td, th { border: 1px solid black; padding: 8px; } </style>
 </head>
 <body>
 
+<!-- Section links at the top of every entity page (list, form, details).
+     The controller puts its folder name into "section", which lights the current link. -->
+<nav th:fragment="nav-bar" class="section-nav" aria-label="Sections">
+    <a href="/" class="section-nav-home">&larr; Dashboard</a>
+    <a th:href="@{/bus-station}" th:classappend="${section == 'bus-station'} ? 'active'">Stations</a>
+    <a th:href="@{/route}" th:classappend="${section == 'route'} ? 'active'">Routes</a>
+    <a th:href="@{/bus-trip}" th:classappend="${section == 'bus-trip'} ? 'active'">Trips</a>
+    <a th:href="@{/bus}" th:classappend="${section == 'bus'} ? 'active'">Fleet</a>
+    <a th:href="@{/passenger}" th:classappend="${section == 'passenger'} ? 'active'">Passengers</a>
+    <a th:href="@{/ticket}" th:classappend="${section == 'ticket'} ? 'active'">Tickets</a>
+    <a th:href="@{/duty-assignment}" th:classappend="${section == 'duty-assignment'} ? 'active'">Duties</a>
+    <a th:href="@{/driver}" th:classappend="${section == 'driver'} ? 'active'">Drivers</a>
+    <a th:href="@{/trip-manager}" th:classappend="${section == 'trip-manager'} ? 'active'">Managers</a>
+</nav>
+
 <div th:fragment="back-button" class="nav-bar-container">
     <a href="/" class="back-btn">&larr; BACK TO DASHBOARD</a>
 </div>
+
+<!-- Result of the last create/update/delete (green) or of a refused action (red) -->
+<th:block th:fragment="messages">
+    <div th:if="${successMessage}" class="success-banner" role="status" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="error-banner" role="alert" th:text="${errorMessage}"></div>
+</th:block>
 
 <div th:fragment="action-bar(newUrl)">
     <div class="action-bar">
         <a href="/" class="retro-action-btn">&larr; BACK TO DASHBOARD</a>
         <a th:href="@{__${newUrl}__/new}" class="retro-action-btn add-btn">+ ADD NEW</a>
     </div>
-    <div th:if="${errorMessage}" class="error-banner" th:text="${errorMessage}"></div>
+    <th:block th:replace="~{fragments/layout :: messages}"></th:block>
+    <div th:if="${filterWarning}" class="error-banner" role="alert" th:text="${filterWarning}"></div>
 </div>
+
+<!-- End of the filter form on every list page: sort attribute, direction, Apply and Reset.
+     Used inside <form th:object="${filter}">, so *{...} refers to the filter. -->
+<th:block th:fragment="sort-controls(baseUrl)">
+    <div class="filter-field">
+        <label for="sort">Sort by</label>
+        <select id="sort" th:field="*{sort}">
+            <option value="">-- none --</option>
+            <option th:each="option : ${sortOptions}" th:value="${option.key}" th:text="${option.value}">Name</option>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="dir">Order</label>
+        <select id="dir" th:field="*{dir}">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+        </select>
+    </div>
+    <div class="filter-buttons">
+        <button type="submit">Apply</button>
+        <a th:href="@{${baseUrl}}" class="retro-action-btn">Reset</a>
+    </div>
+</th:block>
 
 <div th:fragment="form-errors" th:if="${#fields.hasGlobalErrors()}" class="error-banner">
     <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>

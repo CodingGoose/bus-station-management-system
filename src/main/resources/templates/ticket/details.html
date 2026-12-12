@@ -5,6 +5,7 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Ticket Details</h1>
 <div th:replace="~{fragments/layout :: details-bar('/ticket', ${ticket.id})}"></div>

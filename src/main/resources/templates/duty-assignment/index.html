@@ -6,21 +6,47 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Duty Assignments</h1>
 <div th:replace="~{fragments/layout :: action-bar('/duty-assignment')}"></div>
+<!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
+<form th:action="@{/duty-assignment}" method="get" th:object="${filter}" class="filter-panel">
+    <div class="filter-field">
+        <label for="role">Role</label>
+        <select id="role" th:field="*{role}">
+            <option value="">-- any --</option>
+            <option th:each="r : ${roles}" th:value="${r}" th:text="${r}">PrimaryDriver</option>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="staffId">Staff</label>
+        <select id="staffId" th:field="*{staffId}">
+            <option value="">-- any --</option>
+            <option th:each="staff : ${staffLabels}" th:value="${staff.key}" th:text="${staff.value}">Staff</option>
+        </select>
+    </div>
+    <th:block th:replace="~{fragments/layout :: sort-controls('/duty-assignment')}"></th:block>
+</form>
 <!-- Only the most important columns; everything else is on the details page -->
+<div class="table-scroll">
 <table>
     <tr>
         <th>Staff</th>
         <th>Trip</th>
+        <th>Role</th>
         <th>Actions</th>
     </tr>
     <tr th:each="item : ${dutyAssignments}">
         <td th:text="${staffLabels.getOrDefault(item.staffId, '-')}"></td>
         <td th:text="${tripLabels.getOrDefault(item.tripId, '-')}"></td>
+        <td th:text="${item.role} ?: '-'"></td>
         <td th:replace="~{fragments/layout :: row-actions('/duty-assignment', ${item.id})}"></td>
     </tr>
+    <tr th:if="${#lists.isEmpty(dutyAssignments)}" class="empty-row">
+        <td colspan="4">No duty assignments match the filters.</td>
+    </tr>
 </table>
+</div>
 </body>
 </html>

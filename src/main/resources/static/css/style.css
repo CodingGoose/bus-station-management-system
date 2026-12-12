@@ -390,3 +390,244 @@ td form button[type="submit"], /* [type] needed to beat the general button[type=
     margin-top: 6px;
     font-weight: bold;
 }
+
+/* --- Section Nav Bar (top of every entity page) --- */
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: linear-gradient(180deg, #2a2a2a, #111);
+    border: 3px solid #444;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,1), 0 5px 15px rgba(0,0,0,0.8);
+}
+
+.section-nav a {
+    color: #ff9900;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, #555, #222);
+    border: 2px solid #111;
+    border-top: 2px solid #777;
+    border-left: 2px solid #777;
+    border-radius: 5px;
+    box-shadow: 0 3px 0 #000;
+    transition: all 0.1s ease;
+    text-shadow: 0 0 3px rgba(255, 153, 0, 0.5);
+}
+
+.section-nav a:hover {
+    color: #ffb84d;
+}
+
+.section-nav a:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #000;
+}
+
+/* Current section: pressed-in key with a lit green LCD label */
+.section-nav a.active {
+    color: #39ff14;
+    background: #051005;
+    border-color: #000;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,1), 0 0 8px rgba(57, 255, 20, 0.6);
+    text-shadow: 0 0 5px #39ff14;
+}
+
+.section-nav .section-nav-home {
+    margin-right: auto; /* dashboard link on the left, sections after it */
+}
+
+/* --- Filter & Sort Panel (list pages) --- */
+form.filter-panel {
+    max-width: none;
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px 20px;
+}
+
+form.filter-panel div {
+    margin-bottom: 0;
+}
+
+.filter-panel .filter-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 340px; /* a field alone on the last row does not stretch across the panel */
+}
+
+.filter-panel .range-field {
+    flex: 1 1 260px;
+    max-width: 440px;
+}
+
+.filter-panel .date-range {
+    flex: 1 1 360px; /* date inputs need room for dd/mm/yyyy and the picker icon */
+}
+
+.filter-panel label,
+.filter-panel .filter-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #ff9900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85em;
+}
+
+/* min/max (or from/to) pair side by side under one heading */
+.filter-panel .range-inputs {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-panel .range-inputs label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 0;
+    min-width: 0;
+    margin-bottom: 0;
+    color: #999;
+    font-size: 0.8em;
+}
+
+.filter-panel input[type="text"],
+.filter-panel input[type="number"],
+.filter-panel input[type="date"],
+.filter-panel select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    font-size: 0.95em;
+    background-color: #0a0a0a;
+    color: #39ff14;
+    border: 2px solid #333;
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,1);
+    color-scheme: dark; /* dark calendar picker and spinners */
+}
+
+.filter-panel input:focus,
+.filter-panel select:focus {
+    outline: none;
+    border-color: #39ff14;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,1), 0 0 8px #39ff14;
+}
+
+.filter-panel .filter-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-panel button[type="submit"] {
+    padding: 9px 20px;
+    font-size: 1em;
+    margin-right: 0;
+}
+
+.filter-panel .retro-action-btn {
+    padding: 8px 16px;
+    color: #ff2a2a;
+    text-shadow: 0 0 3px rgba(255, 42, 42, 0.5);
+}
+
+/* --- List Tables: scroll inside their own box on narrow screens --- */
+.table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.table-scroll table {
+    min-width: 520px;
+}
+
+td.empty-row,
+.empty-row td {
+    text-align: center;
+    color: #ff9900;
+    font-style: italic;
+    padding: 25px;
+}
+
+.empty-row:hover {
+    background-color: transparent;
+}
+
+/* --- Success Feedback (same family as .error-banner) --- */
+.success-banner {
+    background-color: #082b09;
+    color: #6bff6b;
+    border: 2px solid #39ff14;
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    box-shadow: inset 0 0 8px #005500;
+}
+
+/* --- Narrow screens (phones) --- */
+.action-bar {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 1.3em;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    .section-nav .section-nav-home {
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    .section-nav a {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 6px 8px;
+    }
+
+    form.filter-panel .filter-field,
+    form.filter-panel .range-field {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    /* from/to dates one under the other, so each date fits */
+    .filter-panel .date-range .range-inputs {
+        flex-direction: column;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+}

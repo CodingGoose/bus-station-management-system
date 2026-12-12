@@ -2,6 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: header(${isEdit} ? 'Edit Trip Manager' : 'Add New Trip Manager')}"></head>
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1 th:text="${isEdit} ? 'Edit Trip Manager' : 'Add New Trip Manager'">Add New Trip Manager</h1>
 <!--/*@thymesVar id="tripManager" type="com.example.bus_station_management_system.model.TripManager"*/-->

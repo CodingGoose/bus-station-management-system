@@ -6,21 +6,54 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Bus Trips</h1>
 <div th:replace="~{fragments/layout :: action-bar('/bus-trip')}"></div>
+<!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
+<form th:action="@{/bus-trip}" method="get" th:object="${filter}" class="filter-panel">
+    <div class="filter-field">
+        <label for="status">Status</label>
+        <select id="status" th:field="*{status}">
+            <option value="">-- any --</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}">Planned</option>
+        </select>
+    </div>
+    <div class="filter-field range-field date-range">
+        <span class="filter-label">Start date</span>
+        <div class="range-inputs">
+            <label>from <input type="date" th:field="*{startFrom}"/></label>
+            <label>to <input type="date" th:field="*{startTo}"/></label>
+        </div>
+    </div>
+    <div class="filter-field range-field">
+        <span class="filter-label">Tickets</span>
+        <div class="range-inputs">
+            <label>min <input type="number" min="0" th:field="*{minTickets}"/></label>
+            <label>max <input type="number" min="0" th:field="*{maxTickets}"/></label>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/layout :: sort-controls('/bus-trip')}"></th:block>
+</form>
 <!-- Only the most important columns; everything else is on the details page -->
+<div class="table-scroll">
 <table>
     <tr>
         <th>Route</th>
         <th>Start Time</th>
+        <th>Tickets</th>
         <th>Actions</th>
     </tr>
     <tr th:each="item : ${busTrips}">
         <td th:text="${routeLabels.getOrDefault(item.routeId, '-')}"></td>
         <td th:text="${#temporals.format(item.startTime, 'dd.MM.yyyy HH:mm')}"></td>
+        <td th:text="${ticketCounts.getOrDefault(item.id, 0L)}"></td>
         <td th:replace="~{fragments/layout :: row-actions('/bus-trip', ${item.id})}"></td>
     </tr>
+    <tr th:if="${#lists.isEmpty(busTrips)}" class="empty-row">
+        <td colspan="4">No bus trips match the filters.</td>
+    </tr>
 </table>
+</div>
 </body>
 </html>

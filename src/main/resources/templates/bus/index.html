@@ -6,21 +6,51 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Bus Fleet</h1>
 <div th:replace="~{fragments/layout :: action-bar('/bus')}"></div>
+<!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
+<form th:action="@{/bus}" method="get" th:object="${filter}" class="filter-panel">
+    <div class="filter-field">
+        <label for="registration">Registration</label>
+        <input type="text" id="registration" th:field="*{registration}" placeholder="any"/>
+    </div>
+    <div class="filter-field">
+        <label for="status">Status</label>
+        <select id="status" th:field="*{status}">
+            <option value="">-- any --</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}">Active</option>
+        </select>
+    </div>
+    <div class="filter-field range-field">
+        <span class="filter-label">Capacity</span>
+        <div class="range-inputs">
+            <label>min <input type="number" min="0" th:field="*{minCapacity}"/></label>
+            <label>max <input type="number" min="0" th:field="*{maxCapacity}"/></label>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/layout :: sort-controls('/bus')}"></th:block>
+</form>
 <!-- Only the most important columns; everything else is on the details page -->
+<div class="table-scroll">
 <table>
     <tr>
         <th>Reg. Number</th>
+        <th>Capacity</th>
         <th>Status</th>
         <th>Actions</th>
     </tr>
     <tr th:each="item : ${buses}">
         <td th:text="${item.registrationNumber}"></td>
+        <td th:text="${item.capacity}"></td>
         <td th:text="${item.status}"></td>
         <td th:replace="~{fragments/layout :: row-actions('/bus', ${item.id})}"></td>
     </tr>
+    <tr th:if="${#lists.isEmpty(buses)}" class="empty-row">
+        <td colspan="4">No buses match the filters.</td>
+    </tr>
 </table>
+</div>
 </body>
 </html>

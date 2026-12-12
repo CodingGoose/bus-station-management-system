@@ -6,21 +6,49 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Tickets</h1>
 <div th:replace="~{fragments/layout :: action-bar('/ticket')}"></div>
+<!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
+<form th:action="@{/ticket}" method="get" th:object="${filter}" class="filter-panel">
+    <div class="filter-field">
+        <label for="tripId">Trip</label>
+        <select id="tripId" th:field="*{tripId}">
+            <option value="">-- any --</option>
+            <option th:each="trip : ${tripLabels}" th:value="${trip.key}" th:text="${trip.value}">Trip</option>
+        </select>
+    </div>
+    <div class="filter-field range-field">
+        <span class="filter-label">Price</span>
+        <div class="range-inputs">
+            <label>min <input type="number" min="0" step="any" th:field="*{minPrice}"/></label>
+            <label>max <input type="number" min="0" step="any" th:field="*{maxPrice}"/></label>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/layout :: sort-controls('/ticket')}"></th:block>
+</form>
 <!-- Only the most important columns; everything else is on the details page -->
+<div class="table-scroll">
 <table>
     <tr>
         <th>Passenger</th>
         <th>Trip</th>
+        <th>Seat</th>
+        <th>Price</th>
         <th>Actions</th>
     </tr>
     <tr th:each="item : ${tickets}">
         <td th:text="${passengerLabels.getOrDefault(item.passengerId, '-')}"></td>
         <td th:text="${tripLabels.getOrDefault(item.tripId, '-')}"></td>
+        <td th:text="${item.seatNumber}"></td>
+        <td th:text="${#numbers.formatDecimal(item.price, 1, 2)}"></td>
         <td th:replace="~{fragments/layout :: row-actions('/ticket', ${item.id})}"></td>
     </tr>
+    <tr th:if="${#lists.isEmpty(tickets)}" class="empty-row">
+        <td colspan="5">No tickets match the filters.</td>
+    </tr>
 </table>
+</div>
 </body>
 </html>

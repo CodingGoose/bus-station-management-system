@@ -2,6 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: header(${isEdit} ? 'Edit Duty Assignment' : 'Add New Duty Assignment')}"></head>
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1 th:text="${isEdit} ? 'Edit Duty Assignment' : 'Add New Duty Assignment'">Add New Duty Assignment</h1>
 <!--/*@thymesVar id="dutyAssignment" type="com.example.bus_station_management_system.model.DutyAssignment"*/-->
@@ -28,8 +29,9 @@
 
     <div>
         <label for="role">Role:</label>
-        <select id="role" th:field="*{role}" required>
+        <select id="role" th:field="*{role}">
             <!-- The value must exactly match the Enum names in DutyAssignment.java -->
+            <option value="">-- None (trip manager) --</option>
             <option value="PrimaryDriver">Primary Driver</option>
             <option value="ReserveDriver">Reserve Driver</option>
         </select>

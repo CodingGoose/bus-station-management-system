@@ -6,21 +6,63 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Routes</h1>
 <div th:replace="~{fragments/layout :: action-bar('/route')}"></div>
+<!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
+<form th:action="@{/route}" method="get" th:object="${filter}" class="filter-panel">
+    <div class="filter-field">
+        <label for="originId">Origin</label>
+        <select id="originId" th:field="*{originId}">
+            <option value="">-- any --</option>
+            <option th:each="station : ${stationLabels}" th:value="${station.key}" th:text="${station.value}">Station</option>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="destinationId">Destination</label>
+        <select id="destinationId" th:field="*{destinationId}">
+            <option value="">-- any --</option>
+            <option th:each="station : ${stationLabels}" th:value="${station.key}" th:text="${station.value}">Station</option>
+        </select>
+    </div>
+    <div class="filter-field range-field">
+        <span class="filter-label">Distance (km)</span>
+        <div class="range-inputs">
+            <label>min <input type="number" min="0" step="any" th:field="*{minDistance}"/></label>
+            <label>max <input type="number" min="0" step="any" th:field="*{maxDistance}"/></label>
+        </div>
+    </div>
+    <div class="filter-field range-field">
+        <span class="filter-label">Trips</span>
+        <div class="range-inputs">
+            <label>min <input type="number" min="0" th:field="*{minTrips}"/></label>
+            <label>max <input type="number" min="0" th:field="*{maxTrips}"/></label>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/layout :: sort-controls('/route')}"></th:block>
+</form>
 <!-- Only the most important columns; everything else is on the details page -->
+<div class="table-scroll">
 <table>
     <tr>
         <th>Origin</th>
         <th>Destination</th>
+        <th>Distance (km)</th>
+        <th>Trips</th>
         <th>Actions</th>
     </tr>
     <tr th:each="item : ${routes}">
         <td th:text="${stationLabels.getOrDefault(item.originId, '-')}"></td>
         <td th:text="${stationLabels.getOrDefault(item.destinationId, '-')}"></td>
+        <td th:text="${item.distance}"></td>
+        <td th:text="${tripCounts.getOrDefault(item.id, 0L)}"></td>
         <td th:replace="~{fragments/layout :: row-actions('/route', ${item.id})}"></td>
     </tr>
+    <tr th:if="${#lists.isEmpty(routes)}" class="empty-row">
+        <td colspan="5">No routes match the filters.</td>
+    </tr>
 </table>
+</div>
 </body>
 </html>

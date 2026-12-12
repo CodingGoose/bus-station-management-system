@@ -5,6 +5,7 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Duty Assignment Details</h1>
 <div th:replace="~{fragments/layout :: details-bar('/duty-assignment', ${dutyAssignment.id})}"></div>
@@ -20,7 +21,7 @@
     </tr>
     <tr>
         <th>Role</th>
-        <td th:text="${dutyAssignment.role}"></td>
+        <td th:text="${dutyAssignment.role} ?: '-'"></td>
     </tr>
 </table>
 </body>

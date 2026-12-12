@@ -2,6 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: header(${isEdit} ? 'Edit Bus Station' : 'Add New Bus Station')}"></head>
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1 th:text="${isEdit} ? 'Edit Bus Station' : 'Add New Bus Station'">Add New Bus Station</h1>
 

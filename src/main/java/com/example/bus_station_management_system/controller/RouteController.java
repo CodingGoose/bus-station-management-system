@@ -1,4 +1,5 @@
 package com.example.bus_station_management_system.controller;
+import com.example.bus_station_management_system.filter.RouteFilter;
 import com.example.bus_station_management_system.model.Route;
 import com.example.bus_station_management_system.service.BusService;
 import com.example.bus_station_management_system.service.BusStationService;
@@ -10,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/route")
-public class RouteController extends BaseController<Route> {
+public class RouteController extends BaseController<Route, RouteFilter> {
 
     private final BusStationService stationService;
     private final BusTripService busTripService;
@@ -18,7 +19,7 @@ public class RouteController extends BaseController<Route> {
 
     public RouteController(RouteService service, BusStationService stationService,
                            BusTripService busTripService, BusService busService) {
-        super(service, "route", "route",  "routes");
+        super(service, "route", "route", "routes", "Route");
         this.stationService = stationService;
         this.busTripService = busTripService;
         this.busService = busService;
@@ -32,6 +33,11 @@ public class RouteController extends BaseController<Route> {
     @Override
     protected void addReferenceData(Model model) {
         model.addAttribute("stationLabels", stationService.labels());
+    }
+
+    @Override
+    protected void addListData(Model model) {
+        model.addAttribute("tripCounts", busTripService.countByRouteId());
     }
 
     @Override

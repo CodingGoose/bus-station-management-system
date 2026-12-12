@@ -5,6 +5,7 @@
 </head>
 
 <body>
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Driver Details</h1>
 <div th:replace="~{fragments/layout :: details-bar('/driver', ${driver.id})}"></div>
@@ -38,7 +39,7 @@
     </tr>
     <tr th:each="assignment : ${assignments}">
         <td th:text="${tripLabels.getOrDefault(assignment.tripId, '-')}"></td>
-        <td th:text="${assignment.role}"></td>
+        <td th:text="${assignment.role} ?: '-'"></td>
         <td><a th:href="@{|/duty-assignment/${assignment.id}|}" class="retro-action-btn">Details</a></td>
     </tr>
 </table>

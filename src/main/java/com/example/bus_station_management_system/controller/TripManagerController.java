@@ -1,5 +1,6 @@
 package com.example.bus_station_management_system.controller;
 
+import com.example.bus_station_management_system.filter.TripManagerFilter;
 import com.example.bus_station_management_system.model.TripManager;
 import com.example.bus_station_management_system.service.BusTripService;
 import com.example.bus_station_management_system.service.DutyAssignmentService;
@@ -10,14 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/trip-manager")
-public class TripManagerController extends BaseController<TripManager> {
+public class TripManagerController extends BaseController<TripManager, TripManagerFilter> {
 
     private final DutyAssignmentService dutyAssignmentService;
     private final BusTripService busTripService;
 
     public TripManagerController(TripManagerService service, DutyAssignmentService dutyAssignmentService,
                                  BusTripService busTripService) {
-        super(service, "trip-manager", "tripManager",  "tripManagers");
+        super(service, "trip-manager", "tripManager", "tripManagers", "Trip manager");
         this.dutyAssignmentService = dutyAssignmentService;
         this.busTripService = busTripService;
     }
