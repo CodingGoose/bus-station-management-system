@@ -43,8 +43,8 @@ public class DutyAssignmentService extends BaseService<DutyAssignment, DutyAssig
         if (isDriver && assignment.getRole() == null) {
             throw new ValidationException("role", "A driver needs a role (primary or reserve driver).");
         }
-        if (!isDriver && assignment.getRole() != null) {
-            throw new ValidationException("role", "A trip manager has no driver role; choose \"None\".");
+        if (!isDriver && assignment.getRole() != DutyAssignment.RoleType.TripManager) {
+            throw new ValidationException("role", "A trip manager has no driver role; choose \"Trip manager\".");
         }
 
         BusTrip trip = busTripService.findById(assignment.getTripId());
@@ -67,6 +67,16 @@ public class DutyAssignmentService extends BaseService<DutyAssignment, DutyAssig
                             && existing.getRole() == DutyAssignment.RoleType.PrimaryDriver);
             if (hasPrimary) {
                 throw new ValidationException("role", "This trip already has a primary driver assigned.");
+            }
+        }
+
+        if (assignment.getRole() == DutyAssignment.RoleType.TripManager) {
+            boolean hasManager = findAll().stream()
+                    .anyMatch(existing -> !existing.getId().equals(assignment.getId())
+                            && assignment.getTripId().equals(existing.getTripId())
+                            && existing.getRole() == DutyAssignment.RoleType.TripManager);
+            if (hasManager) {
+                throw new ValidationException("role", "This trip already has a trip manager assigned.");
             }
         }
     }

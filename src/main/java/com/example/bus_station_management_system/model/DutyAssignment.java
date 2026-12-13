@@ -17,7 +17,8 @@ import jakarta.validation.constraints.NotBlank;
 public class DutyAssignment implements Identifiable {
     public enum RoleType {
         PrimaryDriver,
-        ReserveDriver
+        ReserveDriver,
+        TripManager
     }
     @Id
     @Column(length = 36)
