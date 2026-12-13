@@ -1,0 +1,226 @@
+/* --- Romania Route Network Map (Retro Instrument Panel Theme) --- */
+.map-console {
+    background: linear-gradient(180deg, #2a2a2a, #111);
+    border: 4px solid #444;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 1), 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.map-switch-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.map-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 0.88em;
+    text-transform: uppercase;
+    color: #ff9900;
+    padding: 8px 13px;
+    background: linear-gradient(180deg, #555, #222);
+    border: 2px solid #111;
+    border-top: 2px solid #777;
+    border-left: 2px solid #777;
+    border-radius: 5px;
+    box-shadow: 0 3px 0 #000;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    text-shadow: 0 0 3px rgba(255, 153, 0, 0.45);
+}
+
+.map-switch:hover {
+    color: #ffb84d;
+}
+
+.map-switch:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #000;
+}
+
+.map-switch.active {
+    color: #39ff14;
+    background: #051005;
+    border-color: #000;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 1), 0 0 8px rgba(57, 255, 20, 0.55);
+    text-shadow: 0 0 5px #39ff14;
+}
+
+.map-switch.reset-switch {
+    color: #ff6b6b;
+    text-shadow: 0 0 3px rgba(255, 42, 42, 0.45);
+}
+
+.map-switch.hidden {
+    display: none;
+}
+
+.switch-led {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid #000;
+}
+
+.led-active { background: #39ff14; box-shadow: 0 0 6px #39ff14; }
+.led-planned { background: #ff9900; box-shadow: 0 0 6px #ff9900; }
+.led-completed { background: #00d9ff; box-shadow: 0 0 6px #00d9ff; }
+.led-unscheduled { background: #6b806b; }
+
+.switch-count {
+    opacity: 0.78;
+}
+
+/* Recessed CRT / Radar Screen */
+.map-screen {
+    background-color: #051005;
+    background-image:
+        linear-gradient(rgba(57, 255, 20, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    border: 3px solid #111;
+    border-top: 3px solid #000;
+    border-left: 3px solid #000;
+    border-radius: 8px;
+    box-shadow: inset 0 0 28px rgba(0, 40, 0, 0.9), inset 0 4px 12px rgba(0, 0, 0, 0.95);
+    overflow: hidden;
+    position: relative;
+}
+
+#romania-map {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 540px;
+}
+
+.route-path {
+    transition: opacity 150ms ease, stroke-width 150ms ease;
+    cursor: pointer;
+}
+
+.route-hit {
+    cursor: pointer;
+    fill: none;
+    stroke: transparent;
+    stroke-width: 15;
+}
+
+.station-group {
+    cursor: pointer;
+    transition: opacity 150ms ease;
+}
+
+.station-dot {
+    transition: r 140ms ease;
+}
+
+.dist-badge {
+    pointer-events: none;
+    transition: opacity 150ms ease;
+}
+
+@keyframes radarPulse {
+    0% { transform: scale(1); opacity: 0.65; }
+    75% { transform: scale(2.1); opacity: 0; }
+    100% { transform: scale(2.1); opacity: 0; }
+}
+
+.hub-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: radarPulse 3s ease-out infinite;
+}
+
+/* Bottom LCD Telemetry Bar */
+.map-telemetry {
+    margin-top: 14px;
+    background-color: #051005;
+    border: 2px solid #1a2e1a;
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    border-radius: 6px;
+    padding: 12px 16px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    min-height: 46px;
+    font-size: 0.92em;
+}
+
+.telemetry-main {
+    color: #39ff14;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.telemetry-muted {
+    color: #88b888;
+}
+
+.telemetry-meta {
+    color: #ff9900;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.telemetry-link {
+    color: #39ff14;
+    text-decoration: none;
+    border: 1px solid #39ff14;
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.telemetry-link:hover {
+    background-color: #39ff14;
+    color: #051005;
+}
+
+.map-warning {
+    margin-top: 12px;
+    background-color: #2b1d05;
+    color: #ffbe55;
+    border: 2px solid #ff9900;
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-size: 0.88em;
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .map-console {
+        padding: 12px;
+    }
+
+    .map-switch {
+        padding: 6px 9px;
+        font-size: 0.8em;
+    }
+}

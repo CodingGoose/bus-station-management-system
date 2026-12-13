@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: header('Route Map')}">
+    <title>Route Map</title>
+</head>
+<body>
+<link rel="stylesheet" th:href="@{/css/route-map.css}" />
+
+<nav th:replace="~{fragments/layout :: nav-bar}"></nav>
+
+<h1>Route Network // Romania</h1>
+
+<div class="action-bar">
+    <a th:href="@{/route}" class="retro-action-btn">&larr; BACK TO ROUTES</a>
+    <a th:href="@{/route/new}" class="retro-action-btn add-btn">+ ADD ROUTE</a>
+</div>
+
+<div class="map-console">
+    <div class="map-controls">
+        <div id="filter-bar" class="map-switch-group" role="group" aria-label="Filter routes by trip status">
+            <button type="button" data-filter="all" class="map-switch active">
+                All <span class="switch-count" data-count="all">0</span>
+            </button>
+            <button type="button" data-filter="Active" class="map-switch">
+                <span class="switch-led led-active"></span>Active <span class="switch-count" data-count="Active">0</span>
+            </button>
+            <button type="button" data-filter="Planned" class="map-switch">
+                <span class="switch-led led-planned"></span>Planned <span class="switch-count" data-count="Planned">0</span>
+            </button>
+            <button type="button" data-filter="Completed" class="map-switch">
+                <span class="switch-led led-completed"></span>Completed <span class="switch-count" data-count="Completed">0</span>
+            </button>
+            <button type="button" data-filter="Unscheduled" class="map-switch">
+                <span class="switch-led led-unscheduled"></span>No Trips <span class="switch-count" data-count="Unscheduled">0</span>
+            </button>
+        </div>
+
+        <div class="map-switch-group">
+            <button type="button" id="toggle-dist" class="map-switch active">
+                KM: <span id="dist-state">ON</span>
+            </button>
+            <button type="button" id="reset-btn" class="map-switch reset-switch hidden">
+                Reset
+            </button>
+        </div>
+    </div>
+
+    <div class="map-screen">
+        <svg id="romania-map" viewBox="0 0 760 410" role="img" aria-label="Interactive bus route network map of Romania">
+            <defs>
+                <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#39ff14" />
+                </marker>
+                <marker id="arrow-planned" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ff9900" />
+                </marker>
+                <marker id="arrow-completed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#00d9ff" />
+                </marker>
+                <marker id="arrow-unscheduled" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6b806b" />
+                </marker>
+            </defs>
+
+            <rect id="bg-catcher" x="0" y="0" width="760" height="410" fill="transparent" />
+            <g id="sea-layer"></g>
+            <g id="map-base"></g>
+            <g id="routes-layer"></g>
+            <g id="badges-layer"></g>
+            <g id="stations-layer"></g>
+
+            <!-- In-canvas legend -->
+            <g transform="translate(14, 368)" pointer-events="none">
+                <rect x="0" y="0" width="290" height="28" rx="5" fill="#071607" fill-opacity="0.92" stroke="#1f4d1f" stroke-width="1" />
+                <line x1="10" y1="14" x2="24" y2="14" stroke="#39ff14" stroke-width="2.4" />
+                <text x="29" y="18" font-size="11" fill="#9ed89e" font-family="'Courier New', monospace">ACTIVE</text>
+                <line x1="80" y1="14" x2="94" y2="14" stroke="#ff9900" stroke-width="2.4" />
+                <text x="99" y="18" font-size="11" fill="#9ed89e" font-family="'Courier New', monospace">PLANNED</text>
+                <line x1="158" y1="14" x2="172" y2="14" stroke="#00d9ff" stroke-width="2.4" />
+                <text x="177" y="18" font-size="11" fill="#9ed89e" font-family="'Courier New', monospace">DONE</text>
+                <line x1="218" y1="14" x2="232" y2="14" stroke="#6b806b" stroke-width="1.8" stroke-dasharray="3 2.5" />
+                <text x="237" y="18" font-size="11" fill="#9ed89e" font-family="'Courier New', monospace">NONE</text>
+            </g>
+
+            <!-- Scale bar -->
+            <g transform="translate(652, 376)" pointer-events="none">
+                <line x1="0" y1="10" x2="65" y2="10" stroke="#5f9f5f" stroke-width="1.4" />
+                <line x1="0" y1="6" x2="0" y2="14" stroke="#5f9f5f" stroke-width="1.4" />
+                <line x1="65" y1="6" x2="65" y2="14" stroke="#5f9f5f" stroke-width="1.4" />
+                <text x="32.5" y="4" text-anchor="middle" font-size="11" fill="#7fbf7f" font-family="'Courier New', monospace">~100 KM</text>
+            </g>
+        </svg>
+    </div>
+
+    <div class="map-telemetry" aria-live="polite">
+        <div id="telemetry-main" class="telemetry-main">Loading live network data...</div>
+        <div id="telemetry-meta" class="telemetry-meta"></div>
+    </div>
+
+    <div id="map-warning" class="map-warning" role="status"></div>
+</div>
+
+<script th:src="@{/js/route-map.js}"></script>
+</body>
+</html>

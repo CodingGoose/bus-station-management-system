@@ -9,7 +9,13 @@
 <nav th:replace="~{fragments/layout :: nav-bar}"></nav>
 
 <h1>Routes</h1>
-<div th:replace="~{fragments/layout :: action-bar('/route')}"></div>
+<div class="action-bar">
+    <a th:href="@{/}" class="retro-action-btn">&larr; BACK TO DASHBOARD</a>
+    <a th:href="@{/route-map}" class="retro-action-btn">VIEW MAP</a>
+    <a th:href="@{/route/new}" class="retro-action-btn add-btn">+ ADD NEW</a>
+</div>
+<th:block th:replace="~{fragments/layout :: messages}"></th:block>
+<div th:if="${filterWarning}" class="error-banner" role="alert" th:text="${filterWarning}"></div>
 <!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
 <form th:action="@{/route}" method="get" th:object="${filter}" class="filter-panel">
     <div class="filter-field">
