@@ -111,10 +111,19 @@ public class DutyAssignmentService extends BaseService<DutyAssignment, DutyAssig
         return staffLabels;
     }
 
+    /** Like {@link #staffLabels()}, but each name is unique, so the staff filter can send it instead of an ID. */
+    public java.util.Map<String, String> staffFilterLabels() {
+        java.util.Map<String, String> staffLabels = new java.util.LinkedHashMap<>();
+        driverService.distinctLabels().forEach((id, name) -> staffLabels.put(id, name + " (Driver)"));
+        tripManagerService.distinctLabels().forEach((id, name) -> staffLabels.put(id, name + " (Trip manager)"));
+        return staffLabels;
+    }
+
     @Override
     protected Predicate<DutyAssignment> matcher(DutyAssignmentFilter filter) {
+        java.util.Map<String, String> staffNames = staffFilterLabels(); // the names the filter sends
         return assignment -> matchesSelection(assignment.getRole(), filter.getRole())
-                && matchesSelection(assignment.getStaffId(), filter.getStaffId());
+                && matchesSelection(staffNames.get(assignment.getStaffId()), filter.getStaff());
     }
 
     @Override

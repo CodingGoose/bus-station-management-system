@@ -29,6 +29,7 @@ public class DutyAssignmentController extends BaseController<DutyAssignment, Dut
     @Override
     protected void addListData(Model model) {
         model.addAttribute("roles", DutyAssignment.RoleType.values());
+        model.addAttribute("staffFilterLabels", dutyAssignmentService.staffFilterLabels());
     }
 
     @Override

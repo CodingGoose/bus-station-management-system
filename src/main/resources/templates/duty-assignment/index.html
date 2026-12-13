@@ -20,10 +20,10 @@
         </select>
     </div>
     <div class="filter-field">
-        <label for="staffId">Staff</label>
-        <select id="staffId" th:field="*{staffId}">
+        <label for="staff">Staff</label>
+        <select id="staff" th:field="*{staff}">
             <option value="">-- any --</option>
-            <option th:each="staff : ${staffLabels}" th:value="${staff.key}" th:text="${staff.value}">Staff</option>
+            <option th:each="staff : ${staffFilterLabels}" th:value="${staff.value}" th:text="${staff.value}">Staff</option>
         </select>
     </div>
     <th:block th:replace="~{fragments/layout :: sort-controls('/duty-assignment')}"></th:block>

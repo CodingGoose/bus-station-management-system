@@ -13,10 +13,10 @@
 <!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
 <form th:action="@{/ticket}" method="get" th:object="${filter}" class="filter-panel">
     <div class="filter-field">
-        <label for="tripId">Trip</label>
-        <select id="tripId" th:field="*{tripId}">
+        <label for="trip">Trip</label>
+        <select id="trip" th:field="*{trip}">
             <option value="">-- any --</option>
-            <option th:each="trip : ${tripLabels}" th:value="${trip.key}" th:text="${trip.value}">Trip</option>
+            <option th:each="trip : ${tripFilterLabels}" th:value="${trip.value}" th:text="${trip.value}">Trip</option>
         </select>
     </div>
     <div class="filter-field range-field">

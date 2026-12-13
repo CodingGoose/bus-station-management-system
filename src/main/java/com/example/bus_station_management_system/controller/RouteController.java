@@ -38,6 +38,7 @@ public class RouteController extends BaseController<Route, RouteFilter> {
     @Override
     protected void addListData(Model model) {
         model.addAttribute("tripCounts", busTripService.countByRouteId());
+        model.addAttribute("stationFilterLabels", stationService.distinctLabels());
     }
 
     @Override

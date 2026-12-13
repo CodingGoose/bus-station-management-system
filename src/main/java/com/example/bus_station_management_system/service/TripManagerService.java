@@ -54,6 +54,11 @@ public class TripManagerService extends BaseService<TripManager, TripManagerFilt
     }
 
     @Override
+    protected String labelDetail(TripManager tripManager) {
+        return tripManager.getEmployeeCode();
+    }
+
+    @Override
     protected Predicate<TripManager> matcher(TripManagerFilter filter) {
         Map<String, Long> assignmentCounts = dutyAssignmentService.countByStaffId(); // counted once for all managers
         return manager -> containsText(manager.getName(), filter.getName())

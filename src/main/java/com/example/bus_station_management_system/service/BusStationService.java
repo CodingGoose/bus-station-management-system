@@ -52,6 +52,11 @@ public class BusStationService extends BaseService<BusStation, BusStationFilter>
     }
 
     @Override
+    protected String labelDetail(BusStation station) {
+        return station.getCity();
+    }
+
+    @Override
     protected Predicate<BusStation> matcher(BusStationFilter filter) {
         return station -> containsText(station.getName(), filter.getName())
                 && containsText(station.getCity(), filter.getCity());

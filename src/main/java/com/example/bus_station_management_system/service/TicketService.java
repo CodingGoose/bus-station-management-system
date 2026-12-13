@@ -117,7 +117,8 @@ public class TicketService extends BaseService<Ticket, TicketFilter> {
 
     @Override
     protected Predicate<Ticket> matcher(TicketFilter filter) {
-        return ticket -> matchesSelection(ticket.getTripId(), filter.getTripId())
+        Map<String, String> tripNames = busTripService.distinctLabels(); // the names the filter sends
+        return ticket -> matchesSelection(tripNames.get(ticket.getTripId()), filter.getTrip())
                 && inRange(ticket.getPrice(), filter.getMinPrice(), filter.getMaxPrice());
     }
 

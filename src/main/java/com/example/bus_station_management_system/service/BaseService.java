@@ -6,13 +6,16 @@ import com.example.bus_station_management_system.model.Identifiable;
 import com.example.bus_station_management_system.repository.IRepository;
 
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * @param <T> the entity this service manages
@@ -182,6 +185,40 @@ public abstract class BaseService<T extends Identifiable, F extends BaseFilter> 
             labels.put(entity.getId(), label(entity));
         }
         return labels;
+    }
+
+    /**
+     * Extra detail that tells apart entities with the same {@link #label}, e.g. the city of a station.
+     * Null if the entity has nothing better; {@link #distinctLabels()} then numbers the duplicates.
+     */
+    protected String labelDetail(T entity) {
+        return null;
+    }
+
+    /**
+     * ID → a label no other entity of this kind shares (ignoring case). Filter dropdowns send this label
+     * instead of the ID, so the URL shows a readable name. A label shared by several entities gets
+     * {@link #labelDetail} in brackets, and if that still collides, " #2", " #3"... in stored order.
+     */
+    public Map<String, String> distinctLabels() {
+        List<T> all = findAll();
+        Map<String, Long> counts = all.stream()
+                .collect(Collectors.groupingBy(entity -> String.valueOf(label(entity)).toLowerCase(), Collectors.counting()));
+        Map<String, String> result = new LinkedHashMap<>();
+        Set<String> used = new HashSet<>();
+        for (T entity : all) {
+            String label = String.valueOf(label(entity));
+            String detail = labelDetail(entity);
+            if (counts.get(label.toLowerCase()) > 1 && !isBlank(detail)) {
+                label += " (" + detail + ")";
+            }
+            String candidate = label;
+            for (int n = 2; !used.add(candidate.toLowerCase()); n++) {
+                candidate = label + " #" + n;
+            }
+            result.put(entity.getId(), candidate);
+        }
+        return result;
     }
 
     /** Name of the entity with this ID, or a placeholder if there is none (e.g. it was deleted). */

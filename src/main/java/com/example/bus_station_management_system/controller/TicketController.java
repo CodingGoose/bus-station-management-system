@@ -32,4 +32,9 @@ public class TicketController extends BaseController<Ticket, TicketFilter> {
         model.addAttribute("tripLabels", tripService.labels());
         model.addAttribute("passengerLabels", passengerService.labels());
     }
+
+    @Override
+    protected void addListData(Model model) {
+        model.addAttribute("tripFilterLabels", tripService.distinctLabels());
+    }
 }

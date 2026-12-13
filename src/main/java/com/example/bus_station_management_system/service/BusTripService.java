@@ -97,6 +97,11 @@ public class BusTripService extends BaseService<BusTrip, BusTripFilter> {
         return routeService.labelOf(trip.getRouteId()) + ", " + start;
     }
 
+    @Override
+    protected String labelDetail(BusTrip trip) {
+        return trip.getBusId() == null ? null : busService.labelOf(trip.getBusId());
+    }
+
     public java.util.List<BusTrip> findByRouteId(String routeId) {
         return findAll().stream()
                 .filter(trip -> routeId.equals(trip.getRouteId()))

@@ -19,17 +19,17 @@
 <!-- Filters and sort travel together in the URL (GET), so a filtered, sorted list can be bookmarked -->
 <form th:action="@{/route}" method="get" th:object="${filter}" class="filter-panel">
     <div class="filter-field">
-        <label for="originId">Origin</label>
-        <select id="originId" th:field="*{originId}">
+        <label for="origin">Origin</label>
+        <select id="origin" th:field="*{origin}">
             <option value="">-- any --</option>
-            <option th:each="station : ${stationLabels}" th:value="${station.key}" th:text="${station.value}">Station</option>
+            <option th:each="station : ${stationFilterLabels}" th:value="${station.value}" th:text="${station.value}">Station</option>
         </select>
     </div>
     <div class="filter-field">
-        <label for="destinationId">Destination</label>
-        <select id="destinationId" th:field="*{destinationId}">
+        <label for="destination">Destination</label>
+        <select id="destination" th:field="*{destination}">
             <option value="">-- any --</option>
-            <option th:each="station : ${stationLabels}" th:value="${station.key}" th:text="${station.value}">Station</option>
+            <option th:each="station : ${stationFilterLabels}" th:value="${station.value}" th:text="${station.value}">Station</option>
         </select>
     </div>
     <div class="filter-field range-field">

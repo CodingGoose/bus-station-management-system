@@ -3,13 +3,13 @@ package com.example.bus_station_management_system.filter;
 /** Filter for the ticket list. Number ranges: either bound may be left empty. */
 public class TicketFilter extends BaseFilter {
 
-    /** ID of the trip. */
-    private String tripId;
+    /** Name of the trip, as {@code BusTripService.distinctLabels()} gives it, so the URL shows no ID. */
+    private String trip;
     private Double minPrice;
     private Double maxPrice;
 
-    public String getTripId() { return tripId; }
-    public void setTripId(String tripId) { this.tripId = tripId; }
+    public String getTrip() { return trip; }
+    public void setTrip(String trip) { this.trip = trip; }
 
     public Double getMinPrice() { return minPrice; }
     public void setMinPrice(Double minPrice) { this.minPrice = minPrice; }

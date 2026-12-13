@@ -68,8 +68,9 @@ public class RouteService extends BaseService<Route, RouteFilter> {
     @Override
     protected Predicate<Route> matcher(RouteFilter filter) {
         Map<String, Long> tripCounts = busTripService.countByRouteId(); // counted once for all routes
-        return route -> matchesSelection(route.getOriginId(), filter.getOriginId())
-                && matchesSelection(route.getDestinationId(), filter.getDestinationId())
+        Map<String, String> stationNames = stationService.distinctLabels(); // the names the filter sends
+        return route -> matchesSelection(stationNames.get(route.getOriginId()), filter.getOrigin())
+                && matchesSelection(stationNames.get(route.getDestinationId()), filter.getDestination())
                 && inRange(route.getDistance(), filter.getMinDistance(), filter.getMaxDistance())
                 && inRange(tripCounts.getOrDefault(route.getId(), 0L), filter.getMinTrips(), filter.getMaxTrips());
     }
