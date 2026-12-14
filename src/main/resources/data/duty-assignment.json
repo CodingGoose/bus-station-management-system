@@ -87,30 +87,192 @@
     "id": "70d12aaf-70fb-47c0-b519-427f9484ea0e",
     "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
     "staffId": "fe224be1-3785-4fc2-829b-c9ff988c99f5",
-    "role": null
+    "role": "TripManager"
   },
   {
     "id": "bd80bb86-ab8a-4015-8e49-1bb865c5b991",
     "tripId": "7c411ff2-5e1b-4e60-b580-9f46f2f8c320",
     "staffId": "7a9877d6-a956-4d76-953e-f0f20df6e7aa",
-    "role": null
+    "role": "TripManager"
   },
   {
     "id": "0bf95156-7166-445e-9954-0b53808a4f8b",
     "tripId": "8794e7f4-13ae-4d07-a1fd-280ad965a84f",
     "staffId": "46a6f046-b4f6-42b3-a180-f52dadb4b43a",
-    "role": null
+    "role": "TripManager"
   },
   {
     "id": "191a1a9e-ec89-46e9-98bd-32e21e159349",
     "tripId": "a26f256e-ff09-4c69-a333-e09fa5779392",
     "staffId": "48c84360-7ae2-4108-bc57-feb00336276b",
-    "role": null
+    "role": "TripManager"
   },
   {
     "id": "71729afa-62f6-40ac-baae-81af8b06d05a",
     "tripId": "e44bc767-3a83-4476-8f45-db99f13aba7f",
     "staffId": "fe224be1-3785-4fc2-829b-c9ff988c99f5",
-    "role": null
+    "role": "TripManager"
+  },
+  {
+    "id": "c1ea25ff-e24f-5831-a660-32f0b72d4798",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "staffId": "066adab3-4fdc-470f-a0c7-9173251f2045",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "3f66fb2a-30f8-55bf-8db5-60b15833b5f5",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "staffId": "d9284191-0377-4fba-a74d-535ab3d9dfc0",
+    "role": "ReserveDriver"
+  },
+  {
+    "id": "48443d84-6a79-5a9b-b309-7a5b6bd23f1f",
+    "tripId": "b2069150-e818-5b4f-8f98-e72825fd0d39",
+    "staffId": "95fdea61-dcf8-5cd0-a1bd-ccdd6147a0e9",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "7e80e936-d6ba-565f-997c-9e6c636f5942",
+    "tripId": "b2069150-e818-5b4f-8f98-e72825fd0d39",
+    "staffId": "df42f00e-ab91-581b-8070-7f26feda9550",
+    "role": "ReserveDriver"
+  },
+  {
+    "id": "bb8eacd6-80ed-5cf0-a7c7-17ae7bbf2e26",
+    "tripId": "b2069150-e818-5b4f-8f98-e72825fd0d39",
+    "staffId": "7675cea6-38d1-5cc8-a9a1-35f566f084a5",
+    "role": "TripManager"
+  },
+  {
+    "id": "745b8010-2f3e-5ea2-be4f-696bc03d97e6",
+    "tripId": "2cb017fd-1e91-522e-b79e-6d6c95394d46",
+    "staffId": "02b59178-a72c-54b8-b3f5-4b89f102d4d4",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "0e8b630a-7ce5-5e60-9575-7916c0415f03",
+    "tripId": "2cb017fd-1e91-522e-b79e-6d6c95394d46",
+    "staffId": "bafc9e71-2cd1-5f56-a3e0-b52752bc7c41",
+    "role": "TripManager"
+  },
+  {
+    "id": "71f80d0a-4b69-5dda-8ab1-f98c2a075578",
+    "tripId": "1ed3f7d3-786f-5020-9c79-d202650bf188",
+    "staffId": "ba8673a2-fb3f-5ac3-923b-40d051aec026",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "e52d2d98-5f16-5324-8c9f-d5615c216f41",
+    "tripId": "1ed3f7d3-786f-5020-9c79-d202650bf188",
+    "staffId": "33acbf9e-8771-579a-b18f-e781e4e8a85c",
+    "role": "TripManager"
+  },
+  {
+    "id": "e4a5a55b-be79-57cc-891c-62f2b917b5ae",
+    "tripId": "55e40d95-07e3-5bba-b962-b87f02081056",
+    "staffId": "8573e784-cf24-5a6a-849f-ff351a45045d",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "bff7a582-5f75-54b0-8aef-117f0b4b2f34",
+    "tripId": "55e40d95-07e3-5bba-b962-b87f02081056",
+    "staffId": "430f1e39-6f26-58ba-877d-0a3555cfaa7b",
+    "role": "ReserveDriver"
+  },
+  {
+    "id": "56ba595c-9747-5b32-aba0-c5499c650e3c",
+    "tripId": "55e40d95-07e3-5bba-b962-b87f02081056",
+    "staffId": "3b345043-ca84-514f-8b77-4a4b071db9cb",
+    "role": "TripManager"
+  },
+  {
+    "id": "c40e66e8-ea5c-5328-9f47-1ee6efd91cb5",
+    "tripId": "caa81c90-62a9-5e76-8e50-df1be89fef0b",
+    "staffId": "1ce43171-6e73-4701-97cb-4f02336530ae",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "e7d3618d-30ad-5c5e-a481-f509dd2e561a",
+    "tripId": "caa81c90-62a9-5e76-8e50-df1be89fef0b",
+    "staffId": "18cf0a34-dab1-4863-a19b-95ec40009f92",
+    "role": "TripManager"
+  },
+  {
+    "id": "cf207a57-aae1-5d4f-9029-a3eb953fd585",
+    "tripId": "f47e920f-9807-52b1-b47e-450d0d611216",
+    "staffId": "713d8c0b-4903-42e9-b26b-a076e13df964",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "e6459d61-b7c0-54c2-b6a9-9ba447508aba",
+    "tripId": "f47e920f-9807-52b1-b47e-450d0d611216",
+    "staffId": "95fdea61-dcf8-5cd0-a1bd-ccdd6147a0e9",
+    "role": "ReserveDriver"
+  },
+  {
+    "id": "459d7d4b-232b-5b2b-ae83-18b4325b6f95",
+    "tripId": "f47e920f-9807-52b1-b47e-450d0d611216",
+    "staffId": "3f0f8bc7-c889-41e0-a998-9f6e0242e10a",
+    "role": "TripManager"
+  },
+  {
+    "id": "b53c71fc-ea72-5925-a441-cbd7548c8719",
+    "tripId": "19b64390-572d-518b-91bb-13b204d8d3ab",
+    "staffId": "b2a68897-3c61-4032-b739-c58dac648fc1",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "d937c060-4afa-5e5e-8aee-2e877b44a04c",
+    "tripId": "b102af42-1bea-5ca4-9fd7-adc1201acb5a",
+    "staffId": "df42f00e-ab91-581b-8070-7f26feda9550",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "41c857e7-e4eb-5826-95c6-e1912e72d8e6",
+    "tripId": "b102af42-1bea-5ca4-9fd7-adc1201acb5a",
+    "staffId": "63a8601b-e820-4e29-a48a-6a5aef0c259d",
+    "role": "TripManager"
+  },
+  {
+    "id": "0411a023-13e6-5954-9254-c6f091793c24",
+    "tripId": "51b6f8e0-4907-5a3a-9f26-67931a9cc218",
+    "staffId": "ba8673a2-fb3f-5ac3-923b-40d051aec026",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "bbbb6160-2a2d-5647-8f7d-6e6e6d36fb38",
+    "tripId": "51b6f8e0-4907-5a3a-9f26-67931a9cc218",
+    "staffId": "2aad087d-fc7c-4dcc-b9dc-582f5682fe69",
+    "role": "TripManager"
+  },
+  {
+    "id": "7c2d87be-e241-5d02-9e19-dea6de415d61",
+    "tripId": "5c93bd6b-e29d-5752-908f-357fc9cf0902",
+    "staffId": "430f1e39-6f26-58ba-877d-0a3555cfaa7b",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "61deaa9a-c4c9-512f-9a54-0ec47b74bdff",
+    "tripId": "5c93bd6b-e29d-5752-908f-357fc9cf0902",
+    "staffId": "adf9ada7-cdf8-4d27-8123-0c7f27982407",
+    "role": "TripManager"
+  },
+  {
+    "id": "dea37174-ac0f-570f-95f4-f0a2590e539f",
+    "tripId": "69db8294-3c91-5bb4-b92c-be1821a7a0b4",
+    "staffId": "02b59178-a72c-54b8-b3f5-4b89f102d4d4",
+    "role": "PrimaryDriver"
+  },
+  {
+    "id": "59486071-dce7-5524-871c-5393e37c7a03",
+    "tripId": "69db8294-3c91-5bb4-b92c-be1821a7a0b4",
+    "staffId": "8573e784-cf24-5a6a-849f-ff351a45045d",
+    "role": "ReserveDriver"
+  },
+  {
+    "id": "fd28847b-bb79-5132-836c-6184d7e1dbc4",
+    "tripId": "69db8294-3c91-5bb4-b92c-be1821a7a0b4",
+    "staffId": "bbeb758e-9b3a-46c0-bc31-2590ed40a4ec",
+    "role": "TripManager"
   }
 ]

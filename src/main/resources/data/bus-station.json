@@ -48,5 +48,35 @@
     "id": "00d55bc1-cb06-4b22-8476-baebba7e4ef9",
     "name": "Alba Iulia Autogara",
     "city": "Alba Iulia"
+  },
+  {
+    "id": "261ef10c-9112-512d-9ef1-c31cc8e109c8",
+    "name": "Craiova Autogara",
+    "city": "Craiova"
+  },
+  {
+    "id": "6c88bea5-e752-5a52-957d-e190277735e5",
+    "name": "Suceava Autogara",
+    "city": "Suceava"
+  },
+  {
+    "id": "5b3a6f7b-d20d-56cf-a8aa-8b483f5f5a3d",
+    "name": "Baia Mare Autogara",
+    "city": "Baia Mare"
+  },
+  {
+    "id": "2c8e03b0-1651-50d9-9678-238f32f028c7",
+    "name": "Arad Autogara",
+    "city": "Arad"
+  },
+  {
+    "id": "6de9a868-3128-568e-bbd9-3c3c64e6afd0",
+    "name": "Galati Autogara",
+    "city": "Galati"
+  },
+  {
+    "id": "d5a159ab-09e0-598a-86f4-6101daa4e4b9",
+    "name": "Ploiesti Sud",
+    "city": "Ploiesti"
   }
 ]

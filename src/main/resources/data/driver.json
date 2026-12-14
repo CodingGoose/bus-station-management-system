@@ -89,5 +89,59 @@
       "Family photo",
       "Hula dancer"
     ]
+  },
+  {
+    "id": "95fdea61-dcf8-5cd0-a1bd-ccdd6147a0e9",
+    "name": "Sorin Enache",
+    "salary": 5900,
+    "yearsOfExperience": 22,
+    "decorations": [
+      "Compass",
+      "Family photo"
+    ]
+  },
+  {
+    "id": "df42f00e-ab91-581b-8070-7f26feda9550",
+    "name": "Marius Albu",
+    "salary": 4200,
+    "yearsOfExperience": 2,
+    "decorations": []
+  },
+  {
+    "id": "02b59178-a72c-54b8-b3f5-4b89f102d4d4",
+    "name": "Cosmin Dragomir",
+    "salary": 5300,
+    "yearsOfExperience": 14,
+    "decorations": [
+      "Mini flag"
+    ]
+  },
+  {
+    "id": "ba8673a2-fb3f-5ac3-923b-40d051aec026",
+    "name": "Lucian Preda",
+    "salary": 6400,
+    "yearsOfExperience": 28,
+    "decorations": [
+      "Rosary",
+      "Brass bell"
+    ]
+  },
+  {
+    "id": "8573e784-cf24-5a6a-849f-ff351a45045d",
+    "name": "Nicusor Radulescu",
+    "salary": 4700,
+    "yearsOfExperience": 7,
+    "decorations": [
+      "Air freshener"
+    ]
+  },
+  {
+    "id": "430f1e39-6f26-58ba-877d-0a3555cfaa7b",
+    "name": "Ovidiu Serban",
+    "salary": 5100,
+    "yearsOfExperience": 12,
+    "decorations": [
+      "Sunglasses clip"
+    ]
   }
 ]

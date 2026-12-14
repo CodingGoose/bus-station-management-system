@@ -48,5 +48,45 @@
     "id": "c4a65953-b181-4d8f-80c6-80a41dda5222",
     "name": "Razvan Constantin",
     "currency": "RON"
+  },
+  {
+    "id": "a0718f14-fa18-5031-a71a-9a1b1fc297aa",
+    "name": "George Marinescu",
+    "currency": "RON"
+  },
+  {
+    "id": "5e561b5a-7e33-5cfc-a403-a2c9ea9cdda7",
+    "name": "Hannah Weber",
+    "currency": "EUR"
+  },
+  {
+    "id": "d8dc0b1b-b3c2-5585-bb05-81450de823e3",
+    "name": "David Miller",
+    "currency": "USD"
+  },
+  {
+    "id": "0896164b-971e-58b7-90ac-4612619462cb",
+    "name": "Bianca Stanciu",
+    "currency": "RON"
+  },
+  {
+    "id": "7772b0d6-3a17-557c-88c0-6fb8c510b51b",
+    "name": "Claire Bennett",
+    "currency": "GBP"
+  },
+  {
+    "id": "d4dc11fe-4a97-59f3-922f-020bd5e0f78b",
+    "name": "Alexandru Dinu",
+    "currency": "RON"
+  },
+  {
+    "id": "344a35fe-525a-57bb-ae06-babbf786516e",
+    "name": "Marco Rossi",
+    "currency": "EUR"
+  },
+  {
+    "id": "4320584c-8e72-547f-acd4-649ccae02424",
+    "name": "Daria Popa",
+    "currency": "RON"
   }
 ]

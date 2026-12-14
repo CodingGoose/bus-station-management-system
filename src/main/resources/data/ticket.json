@@ -145,5 +145,264 @@
     "passengerId": "c4a65953-b181-4d8f-80c6-80a41dda5222",
     "seatNumber": "2",
     "price": 110
+  },
+  {
+    "id": "fd26edc8-6a0b-51fc-8d8b-b28fca4f193b",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "passengerId": "5e561b5a-7e33-5cfc-a403-a2c9ea9cdda7",
+    "seatNumber": "7",
+    "price": 110
+  },
+  {
+    "id": "d22fbe7b-495e-52ba-a77a-123cc57fc66e",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "passengerId": "d8dc0b1b-b3c2-5585-bb05-81450de823e3",
+    "seatNumber": "14",
+    "price": 115
+  },
+  {
+    "id": "8cc721e1-0a02-5d82-871f-c6063fd8f135",
+    "tripId": "935217a9-a41e-4b0b-9af9-6670d9e509fa",
+    "passengerId": "7772b0d6-3a17-557c-88c0-6fb8c510b51b",
+    "seatNumber": "15",
+    "price": 115
+  },
+  {
+    "id": "e2f42ee9-1b30-546a-9907-aab11f36c479",
+    "tripId": "55e40d95-07e3-5bba-b962-b87f02081056",
+    "passengerId": "3d6b3be2-4e16-4b43-a5b9-db169317ff47",
+    "seatNumber": "1",
+    "price": 82
+  },
+  {
+    "id": "ce205495-0b65-5408-bb66-74df687161a7",
+    "tripId": "55e40d95-07e3-5bba-b962-b87f02081056",
+    "passengerId": "aec633e1-428a-4258-85ea-10ded93b28cc",
+    "seatNumber": "2",
+    "price": 82
+  },
+  {
+    "id": "9d5ef665-543a-52ab-8c67-b6ec0812ff58",
+    "tripId": "55e40d95-07e3-5bba-b962-b87f02081056",
+    "passengerId": "a0718f14-fa18-5031-a71a-9a1b1fc297aa",
+    "seatNumber": "8",
+    "price": 85
+  },
+  {
+    "id": "6ad854da-2878-5f93-9710-e5df66c83997",
+    "tripId": "55e40d95-07e3-5bba-b962-b87f02081056",
+    "passengerId": "0896164b-971e-58b7-90ac-4612619462cb",
+    "seatNumber": "9",
+    "price": 85
+  },
+  {
+    "id": "4bf9953b-7667-5ecf-8112-972ed31ca0ab",
+    "tripId": "55e40d95-07e3-5bba-b962-b87f02081056",
+    "passengerId": "344a35fe-525a-57bb-ae06-babbf786516e",
+    "seatNumber": "12",
+    "price": 90
+  },
+  {
+    "id": "255b5a82-ca17-52a9-8f0e-5da1b3262ec4",
+    "tripId": "b2069150-e818-5b4f-8f98-e72825fd0d39",
+    "passengerId": "8edf7c9c-e19d-4e68-b553-177420ef30e8",
+    "seatNumber": "3",
+    "price": 115
+  },
+  {
+    "id": "65d936be-6104-5080-9c66-4d0424752f06",
+    "tripId": "b2069150-e818-5b4f-8f98-e72825fd0d39",
+    "passengerId": "7a894149-f816-4208-b37c-039d94fa7776",
+    "seatNumber": "4",
+    "price": 115
+  },
+  {
+    "id": "31a3edcf-c879-5378-a108-ab4d0aa77414",
+    "tripId": "b2069150-e818-5b4f-8f98-e72825fd0d39",
+    "passengerId": "d4dc11fe-4a97-59f3-922f-020bd5e0f78b",
+    "seatNumber": "10",
+    "price": 120
+  },
+  {
+    "id": "2ffaf494-581a-5d0e-8f92-c2763b5ca54b",
+    "tripId": "b2069150-e818-5b4f-8f98-e72825fd0d39",
+    "passengerId": "4320584c-8e72-547f-acd4-649ccae02424",
+    "seatNumber": "11",
+    "price": 120
+  },
+  {
+    "id": "8731daad-7406-5019-81cd-a5f44330eff1",
+    "tripId": "69db8294-3c91-5bb4-b92c-be1821a7a0b4",
+    "passengerId": "8c04ca24-c6ca-4c7a-9bee-dc3dc5cdbdda",
+    "seatNumber": "1",
+    "price": 68
+  },
+  {
+    "id": "de8c202b-ea82-5ebe-ac99-3e8ca786de1c",
+    "tripId": "69db8294-3c91-5bb4-b92c-be1821a7a0b4",
+    "passengerId": "158ba6ba-30d9-4351-b505-3a75c277b280",
+    "seatNumber": "2",
+    "price": 68
+  },
+  {
+    "id": "c2249e81-68f0-5bdb-a9dc-ea27f42fadf4",
+    "tripId": "69db8294-3c91-5bb4-b92c-be1821a7a0b4",
+    "passengerId": "5e561b5a-7e33-5cfc-a403-a2c9ea9cdda7",
+    "seatNumber": "18",
+    "price": 72
+  },
+  {
+    "id": "5deaf190-d098-5972-a387-93571d77ae2a",
+    "tripId": "69db8294-3c91-5bb4-b92c-be1821a7a0b4",
+    "passengerId": "7772b0d6-3a17-557c-88c0-6fb8c510b51b",
+    "seatNumber": "19",
+    "price": 72
+  },
+  {
+    "id": "fce74204-579a-50a6-974c-b13b53f50956",
+    "tripId": "caa81c90-62a9-5e76-8e50-df1be89fef0b",
+    "passengerId": "c941adb3-785c-4fe7-9284-6b65aa9d75b7",
+    "seatNumber": "5",
+    "price": 62
+  },
+  {
+    "id": "1936edfc-cd05-55fe-8e0e-4819e1e253a8",
+    "tripId": "caa81c90-62a9-5e76-8e50-df1be89fef0b",
+    "passengerId": "a0718f14-fa18-5031-a71a-9a1b1fc297aa",
+    "seatNumber": "6",
+    "price": 62
+  },
+  {
+    "id": "806e046d-e0bb-5fd1-9c91-b8c0a6ad15d9",
+    "tripId": "caa81c90-62a9-5e76-8e50-df1be89fef0b",
+    "passengerId": "d8dc0b1b-b3c2-5585-bb05-81450de823e3",
+    "seatNumber": "21",
+    "price": 65
+  },
+  {
+    "id": "e9830063-64b1-5c44-8b07-900d38b2699f",
+    "tripId": "51b6f8e0-4907-5a3a-9f26-67931a9cc218",
+    "passengerId": "c2e7f03d-c3ee-4b1e-ab59-a130dfd1057d",
+    "seatNumber": "14",
+    "price": 102
+  },
+  {
+    "id": "0b4aabd9-b951-54c6-84ef-62448878d0a9",
+    "tripId": "51b6f8e0-4907-5a3a-9f26-67931a9cc218",
+    "passengerId": "0896164b-971e-58b7-90ac-4612619462cb",
+    "seatNumber": "15",
+    "price": 102
+  },
+  {
+    "id": "41362f41-c08a-5a39-bdb5-afe59d8d0655",
+    "tripId": "51b6f8e0-4907-5a3a-9f26-67931a9cc218",
+    "passengerId": "344a35fe-525a-57bb-ae06-babbf786516e",
+    "seatNumber": "22",
+    "price": 105
+  },
+  {
+    "id": "828247b1-0a0e-52e4-a4fe-759ee6e05ee7",
+    "tripId": "19b64390-572d-518b-91bb-13b204d8d3ab",
+    "passengerId": "5d971190-2502-4031-a9e1-fbc2cd438ac8",
+    "seatNumber": "2",
+    "price": 22
+  },
+  {
+    "id": "47b36db0-86ae-54c0-8ebd-0588a5d8c8d9",
+    "tripId": "19b64390-572d-518b-91bb-13b204d8d3ab",
+    "passengerId": "d4dc11fe-4a97-59f3-922f-020bd5e0f78b",
+    "seatNumber": "3",
+    "price": 22
+  },
+  {
+    "id": "feaad2fb-807c-5563-afd3-d3933be45b2e",
+    "tripId": "19b64390-572d-518b-91bb-13b204d8d3ab",
+    "passengerId": "4320584c-8e72-547f-acd4-649ccae02424",
+    "seatNumber": "4",
+    "price": 22
+  },
+  {
+    "id": "155fd649-a2bb-599c-be98-c71bb9b4dae8",
+    "tripId": "b102af42-1bea-5ca4-9fd7-adc1201acb5a",
+    "passengerId": "c4a65953-b181-4d8f-80c6-80a41dda5222",
+    "seatNumber": "7",
+    "price": 66
+  },
+  {
+    "id": "78a863be-e681-50a7-9d0a-2f682e294484",
+    "tripId": "b102af42-1bea-5ca4-9fd7-adc1201acb5a",
+    "passengerId": "a0718f14-fa18-5031-a71a-9a1b1fc297aa",
+    "seatNumber": "8",
+    "price": 66
+  },
+  {
+    "id": "5c0c9dac-0007-5aa4-a21f-052b87303e31",
+    "tripId": "b102af42-1bea-5ca4-9fd7-adc1201acb5a",
+    "passengerId": "7772b0d6-3a17-557c-88c0-6fb8c510b51b",
+    "seatNumber": "9",
+    "price": 66
+  },
+  {
+    "id": "7b36d3b3-6208-588b-8823-2041c883831b",
+    "tripId": "2cb017fd-1e91-522e-b79e-6d6c95394d46",
+    "passengerId": "5e561b5a-7e33-5cfc-a403-a2c9ea9cdda7",
+    "seatNumber": "11",
+    "price": 44
+  },
+  {
+    "id": "520ef305-196a-5f34-b18f-d2272c5ebcbb",
+    "tripId": "2cb017fd-1e91-522e-b79e-6d6c95394d46",
+    "passengerId": "0896164b-971e-58b7-90ac-4612619462cb",
+    "seatNumber": "12",
+    "price": 44
+  },
+  {
+    "id": "364914d5-9bab-5114-88af-231bc8a359d0",
+    "tripId": "1ed3f7d3-786f-5020-9c79-d202650bf188",
+    "passengerId": "d8dc0b1b-b3c2-5585-bb05-81450de823e3",
+    "seatNumber": "6",
+    "price": 45
+  },
+  {
+    "id": "e7fa0282-5a8e-59ec-a28d-4103e2ccb78d",
+    "tripId": "1ed3f7d3-786f-5020-9c79-d202650bf188",
+    "passengerId": "344a35fe-525a-57bb-ae06-babbf786516e",
+    "seatNumber": "7",
+    "price": 45
+  },
+  {
+    "id": "dbbb08fb-5010-530e-a56f-13ac3ebc3a55",
+    "tripId": "f47e920f-9807-52b1-b47e-450d0d611216",
+    "passengerId": "d4dc11fe-4a97-59f3-922f-020bd5e0f78b",
+    "seatNumber": "16",
+    "price": 88
+  },
+  {
+    "id": "964f7ee5-9ec9-5bd5-905e-5ae71f86e7e6",
+    "tripId": "f47e920f-9807-52b1-b47e-450d0d611216",
+    "passengerId": "4320584c-8e72-547f-acd4-649ccae02424",
+    "seatNumber": "17",
+    "price": 88
+  },
+  {
+    "id": "4f9f4a1c-88a8-5a7e-9876-168c77328370",
+    "tripId": "315201df-fb75-5ec4-a749-a3c873a90777",
+    "passengerId": "3d6b3be2-4e16-4b43-a5b9-db169317ff47",
+    "seatNumber": "1",
+    "price": 20
+  },
+  {
+    "id": "16f6855d-565b-542a-a568-8147d0b6dd1a",
+    "tripId": "315201df-fb75-5ec4-a749-a3c873a90777",
+    "passengerId": "8edf7c9c-e19d-4e68-b553-177420ef30e8",
+    "seatNumber": "2",
+    "price": 20
+  },
+  {
+    "id": "79b991f8-3369-5469-9d1d-6f596b250e5d",
+    "tripId": "5c93bd6b-e29d-5752-908f-357fc9cf0902",
+    "passengerId": "a0718f14-fa18-5031-a71a-9a1b1fc297aa",
+    "seatNumber": "9",
+    "price": 112
   }
 ]

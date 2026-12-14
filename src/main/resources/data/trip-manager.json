@@ -58,5 +58,29 @@
     "name": "Roxana Tudor",
     "salary": 6800,
     "employeeCode": "TM-010"
+  },
+  {
+    "id": "7675cea6-38d1-5cc8-a9a1-35f566f084a5",
+    "name": "Andreea Voicu",
+    "salary": 6400,
+    "employeeCode": "TM-011"
+  },
+  {
+    "id": "bafc9e71-2cd1-5f56-a3e0-b52752bc7c41",
+    "name": "Vladislav Petrescu",
+    "salary": 7600,
+    "employeeCode": "TM-012"
+  },
+  {
+    "id": "33acbf9e-8771-579a-b18f-e781e4e8a85c",
+    "name": "Cristina Florea",
+    "salary": 5700,
+    "employeeCode": "TM-013"
+  },
+  {
+    "id": "3b345043-ca84-514f-8b77-4a4b071db9cb",
+    "name": "Rares Mocanu",
+    "salary": 6900,
+    "employeeCode": "TM-014"
   }
 ]

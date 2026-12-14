@@ -78,5 +78,53 @@
     "status": "Down",
     "hasAC": false,
     "fuelType": "Diesel"
+  },
+  {
+    "id": "8569eac6-0a31-5d78-ab61-c27d1d5decd6",
+    "registrationNumber": "CJ-88-ECO",
+    "capacity": 48,
+    "status": "Active",
+    "hasAC": true,
+    "fuelType": "Electric"
+  },
+  {
+    "id": "6f366544-4eb1-53fd-a5d8-55c04c98a713",
+    "registrationNumber": "B-204-LUX",
+    "capacity": 65,
+    "status": "Active",
+    "hasAC": true,
+    "fuelType": "Hybrid"
+  },
+  {
+    "id": "c255ca85-90ce-56ab-980e-06799e8d8ef4",
+    "registrationNumber": "SV-14-BUC",
+    "capacity": 52,
+    "status": "Active",
+    "hasAC": true,
+    "fuelType": "Diesel"
+  },
+  {
+    "id": "10455647-54ef-5178-978f-0087034699b9",
+    "registrationNumber": "MM-21-NOR",
+    "capacity": 32,
+    "status": "Active",
+    "hasAC": false,
+    "fuelType": "Gasoline"
+  },
+  {
+    "id": "c13a5f68-67ad-5b99-b051-a864c20b6c3d",
+    "registrationNumber": "GL-77-DUN",
+    "capacity": 44,
+    "status": "Active",
+    "hasAC": true,
+    "fuelType": "Diesel"
+  },
+  {
+    "id": "94b3467f-0c0c-5838-9f89-71d55d6d9f5c",
+    "registrationNumber": "DJ-09-MNT",
+    "capacity": 38,
+    "status": "Down",
+    "hasAC": false,
+    "fuelType": "Diesel"
   }
 ]
