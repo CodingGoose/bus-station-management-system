@@ -38,13 +38,12 @@ public class DutyAssignmentService extends BaseService<DutyAssignment, DutyAssig
                 || (!driverService.existsById(assignment.getStaffId()) && !tripManagerService.existsById(assignment.getStaffId()))) {
             throw new ValidationException("staffId", "Selected staff member does not exist.");
         }
-        // UML: "String? Role" — the role says how a driver works on the trip; a trip manager has none
         boolean isDriver = driverService.existsById(assignment.getStaffId());
-        if (isDriver && assignment.getRole() == null) {
-            throw new ValidationException("role", "A driver needs a role (primary or reserve driver).");
+        if (isDriver && (assignment.getRole() == null || assignment.getRole() == DutyAssignment.RoleType.TripManager)) {
+            throw new ValidationException("role", "A driver must have a driver role (Primary Driver or Reserve Driver).");
         }
         if (!isDriver && assignment.getRole() != DutyAssignment.RoleType.TripManager) {
-            throw new ValidationException("role", "A trip manager has no driver role; choose \"Trip manager\".");
+            throw new ValidationException("role", "A trip manager must have the \"Trip Manager\" role.");
         }
 
         BusTrip trip = busTripService.findById(assignment.getTripId());

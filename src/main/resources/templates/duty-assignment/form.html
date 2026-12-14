@@ -29,7 +29,7 @@
 
     <div>
         <label for="role">Role:</label>
-        <select id="role" th:field="*{role}">
+        <select id="role" th:field="*{role}" required>
             <!-- The value must exactly match the Enum names in DutyAssignment.java -->
             <option value="TripManager">Trip Manager</option>
             <option value="PrimaryDriver">Primary Driver</option>
