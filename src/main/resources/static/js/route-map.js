@@ -302,7 +302,7 @@
         });
 
         let activeFilter = "all";
-        let showDistances = true;
+        let showDistances = false;
         let pinned = null;
         let hovered = null;
 
